@@ -712,6 +712,31 @@
         }
 
         /* Cloze (Texte à trous) */
+        .teach-card {
+            background: var(--bg-subtle);
+            border: 2px solid var(--border-color);
+            border-left: 6px solid var(--duo-blue);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            font-size: 17px;
+            line-height: 1.75;
+            color: var(--text-heading);
+        }
+        .teach-card ul {
+            margin: 10px 0 10px 22px;
+        }
+        .teach-card li {
+            margin-bottom: 6px;
+        }
+        .teach-def {
+            background: var(--bg-card);
+            border: 2px solid var(--duo-blue);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 12px 0;
+            font-size: 16px;
+        }
+
         .cloze-sentence {
             font-size: 19px;
             line-height: 2.1;
@@ -1257,7 +1282,7 @@
                     ⚡ <span id="statXP">0</span> XP
                 </div>
                 <div class="stat-pill crowns" title="Niveaux validés sur le parcours">
-                    👑 <span id="statLevels">0</span> / 17
+                    👑 <span id="statLevels">0</span> / 24
                 </div>
             </div>
             <div class="top-actions">
@@ -1534,21 +1559,38 @@
         ];
 
         /* ============================================================================
-           2. DUOLINGO LEARNING PATH (4 UNITS x 4 STEPS + 1 FINAL BOSS = 17 NODES)
+           2. DUOLINGO LEARNING PATH (24 PROGRESSIVE STEPS COVERING 100% OF THE 4 PDFS)
            ============================================================================ */
         const LEARNING_UNITS = [
+            // ========================================================================
+            // UNITÉ 1 : LE SERVICE PUBLIC (6 ÉTAPES)
+            // ========================================================================
             {
                 id: "unit_sp",
                 themeClass: "theme-sp",
                 tag: "Unité 1 • Toute la section",
                 title: "Le Service Public",
-                subtitle: "Notion, SPA/SPIC, modes de gestion et lois de Rolland",
+                subtitle: "Identification, gestion, SPA/SPIC, lois de Rolland et laïcité",
                 nodes: [
                     {
                         id: "sp_1",
                         icon: "🏛️",
-                        title: "Notion & Critères du SP",
+                        title: "1.1 Identification & Critères du SP",
                         exercises: [
+                            {
+                                type: "teach",
+                                title: "Comment identifie-t-on un Service Public ?",
+                                html: `
+                                    <div class="teach-def"><strong>Définition officielle :</strong> Un service public est une activité exercée par une personne publique ou par une personne privée, avec l’habilitation et sous le contrôle d'une personne publique, en vue, principalement, de répondre à un besoin d'intérêt général.</div>
+                                    <ul>
+                                        <li><strong>1. Qualification par la loi :</strong> explicite ou doublement implicite (ex. « EPA » / « EPIC »). <strong>Elle s'impose au juge</strong> (« obéissance est due à la loi »), contrairement à une qualification par l'administration.</li>
+                                        <li><strong>2. Qualification par le juge (<em>CE, Sect., 22 févr. 2007, APREI</em>) :</strong> 2 critères cumulatifs :
+                                            <br>— <em>Critère matériel :</em> besoin d'<strong>intérêt général</strong> (ni somme d'intérêts particuliers, ni intérêt de tout le monde ; condition nécessaire mais non suffisante).
+                                            <br>— <em>Critère organique :</em> lien direct (régie, EP) ou indirect (personne privée habilitée et contrôlée) avec une <strong>personne publique</strong> (= personne morale de droit public, jamais une personne physique comme le maire !).</li>
+                                        <li><strong>Abandon de <em>Narcy</em> :</strong> depuis <em>APREI</em> (2007), les prérogatives de puissance publique (PPP) ne sont <strong>plus exigées</strong> pour qu'une personne privée gère un SP.</li>
+                                    </ul>
+                                `
+                            },
                             {
                                 type: "cloze",
                                 prompt: "Complétez la définition officielle du Service Public :",
@@ -1560,357 +1602,659 @@
                                 type: "qcm",
                                 prompt: "Selon l'arrêt APREI (CE, Sect., 22 février 2007), une personne privée peut-elle gérer un service public sans prérogatives de puissance publique ?",
                                 options: [
-                                    "Oui, si l'administration a entendu lui confier une mission de service public au regard d'un faisceau d'indices (intérêt général, contrôle, financement...).",
+                                    "Oui, si l'administration a entendu lui confier une mission de service public au regard d'un faisceau d'indices.",
                                     "Non, les prérogatives de puissance publique sont toujours obligatoires (arrêt Narcy).",
                                     "Uniquement s'il s'agit d'une société anonyme cotée en bourse.",
                                     "Non, sauf décret en Conseil des ministres."
                                 ],
                                 correct: 0,
-                                explain: "L'arrêt APREI (2007) assouplit Narcy : même sans prérogatives de puissance publique, une personne privée gère un SP si l'intention de l'administration ressort d'un faisceau d'indices."
-                            },
-                            {
-                                type: "tf",
-                                prompt: "Affirmation : Une activité purement financière ou fiscale (comme l'impôt) constitue toujours un service public dès lors qu'elle procure des recettes à l'État.",
-                                correct: false,
-                                explain: "Inexact ! Le but d'intérêt général est distinct du simple intérêt financier ou patrimonial de la personne publique."
+                                explain: "L'arrêt APREI (2007) consacre l'abandon des PPP comme condition sine qua non."
                             },
                             {
                                 type: "qcm",
-                                prompt: "Si une loi qualifie ou refuse expressément de qualifier une activité de service public, le juge (administratif ou judiciaire) peut-il contrôler ce choix ?",
+                                prompt: "Si une loi qualifie ou refuse expressément de qualifier une activité de service public, que peut faire le juge ?",
                                 options: [
-                                    "Non, la qualification décidée par le législateur s'impose au juge (à la différence d'une qualification décidée par l'administration).",
-                                    "Oui, le juge vérifie toujours les critères jurisprudentiels même face à une loi.",
-                                    "Oui, mais uniquement devant le Tribunal des conflits.",
-                                    "Non, sauf si une association s'y oppose."
+                                    "Il doit abonder dans le même sens que la loi (la qualification législative s'impose, contrairement à celle de l'administration).",
+                                    "Il vérifie toujours les critères jurisprudentiels pour contredire la loi.",
+                                    "Il saisit obligatoirement le Conseil constitutionnel.",
+                                    "Il choisit librement."
                                 ],
                                 correct: 0,
-                                explain: "Cours p. 13 : « Obéissance est due à la loi ». Si la qualification émane de la loi, le juge s'interdit de la remettre en cause ; si elle émane d'un acte administratif, le juge peut la requalifier."
+                                explain: "Cours p. 13 : « Obéissance est due à la loi ». En revanche, si c'est l'administration qui qualifie, le juge reste libre de requalifier."
                             },
                             {
                                 type: "tf",
-                                prompt: "Affirmation : Le maire d'une commune est une « personne publique » au sens du critère organique du service public.",
+                                prompt: "Affirmation : Le maire d'une commune est une « personne publique » au sens du droit administratif.",
                                 correct: false,
-                                explain: "Inexact ! « Personne publique » est synonyme de « personne morale de droit public ». Le maire est une personne physique ; c'est la commune qui est une personne publique."
+                                explain: "Inexact ! Personne publique = personne morale de droit public. Le maire est une personne physique ; c'est la commune qui est une personne publique."
                             }
                         ]
                     },
                     {
                         id: "sp_2",
-                        icon: "🏭",
-                        title: "SPA, SPIC & Modes de gestion",
+                        icon: "🏢",
+                        title: "1.2 Régie & Établissements Publics",
                         exercises: [
                             {
-                                type: "cloze",
-                                prompt: "Complétez la définition du SPIC :",
-                                parts: ["Un service public à caractère industriel et commercial est un service public qui, par ", ", l’origine de ", " et les modalités de ", ", ressemble à une entreprise privée."],
-                                answers: ["son objet", "ses ressources", "son fonctionnement"],
-                                bank: ["son objet", "ses ressources", "son fonctionnement", "son statut fiscal", "sa rentabilité"]
-                            },
-                            {
-                                type: "cloze",
-                                prompt: "Complétez la définition des Redevances :",
-                                parts: ["Constituent des redevances les sommes demandées à des usagers en vue de couvrir les charges d'un service public déterminé, et qui trouvent leur ", " directe dans ", " fournies par le service."],
-                                answers: ["contrepartie", "des prestations"],
-                                bank: ["contrepartie", "des prestations", "contribution fiscale", "des subventions"]
-                            },
-                            {
-                                type: "match",
-                                prompt: "Reliez chaque notion ou arrêt à sa portée exacte :",
-                                pairs: [
-                                    { left: "Arrêt Bac d'Éloka (1921)", right: "Consécration de la distinction SPA / SPIC" },
-                                    { left: "Arrêt USIA (1956)", right: "Critères de distinction SPA / SPIC (objet, ressources, fonctionnement)" },
-                                    { left: "Concession de SP (L.1121-1)", right: "Gestion confiée avec transfert du risque d'exploitation" },
-                                    { left: "Marché de service public", right: "Gestion confiée sans transfert de risque d'exploitation" }
-                                ]
+                                type: "teach",
+                                title: "Libre choix, Régie directe & Établissements Publics",
+                                html: `
+                                    <ul>
+                                        <li><strong>Libre choix du mode de gestion :</strong> les collectivités publiques sont libres de créer, supprimer et choisir le mode de gestion d'un SP (non contrôlé par le juge).</li>
+                                        <li><strong>Régie directe (3 formes, <em>Commune d'Aix-en-Provence</em> 2007) :</strong> régie simple, régie autonome, quasi-régie. ≠ <strong>régie intéressée</strong> (concession si transfert de risque, <em>Dingreville</em> 2010).</li>
+                                        <li><strong>Limites :</strong> régie directe <em>imposée</em> pour état civil, élections, police, surveillance des cantines ; <em>exclue</em> quand la loi impose un EP (CCAS, caisses des écoles).</li>
+                                        <li><strong>Établissement Public (EP) :</strong> personne publique autonome créée pour gérer principalement un SP précis. <strong>Principe de spécialité</strong> (PGD, <em>Consorts le Clerc</em> 1938).</li>
+                                        <li><strong>EPA</strong> (gère un SPA), <strong>EPIC</strong> (gère un SPIC), <strong>EP à double visage</strong> (ONF, VNF, ANCV : qualifiés d'EPA ou EPIC selon leur activité principale). Attention : <strong>EP ≠ SP</strong> (une commune n'est ni un EP ni un SP !).</li>
+                                    </ul>
+                                `
                             },
                             {
                                 type: "qcm",
-                                prompt: "Quelle différence distingue la Concession de SP (art. L.1121-1 CCP) de la Délégation de SP (art. L.1121-3 CCP) ?",
+                                prompt: "Comment qualifie-t-on juridiquement un établissement public « à double visage » (qui gère à la fois un SPA et un SPIC, comme VNF ou l'ONF) ?",
                                 options: [
-                                    "La DSP est le nom donné à la concession de service public lorsqu'elle est conclue par une collectivité territoriale.",
-                                    "La DSP ne comporte aucun transfert de risque d'exploitation.",
-                                    "La concession est réservée aux personnes publiques uniquement.",
-                                    "Il n'y a aucune différence juridique ni organique."
+                                    "D'EPA ou d'EPIC selon son activité principale.",
+                                    "Toujours d'EPA.",
+                                    "De société commerciale privée.",
+                                    "D'établissement public hors catégorie."
                                 ],
                                 correct: 0,
-                                explain: "D'après le CCP (art. L.1121-3), la DSP concerne spécifiquement une collectivité territoriale (« autorité délégante ») avec transfert de risque."
+                                explain: "Cours p. 29 : Les EP à double visage sont juridiquement qualifiés d'EPA ou d'EPIC selon leur activité principale."
+                            },
+                            {
+                                type: "tf",
+                                prompt: "Affirmation : Les expressions « établissement public » et « service public » sont synonymes, et une commune est un établissement public.",
+                                correct: false,
+                                explain: "Inexact ! L'EP est une personne publique qui gère une activité (le SP). Une commune est une collectivité territoriale, ni un EP ni un SP."
+                            },
+                            {
+                                type: "qcm",
+                                prompt: "Quelle est la différence entre la régie directe (simple, autonome, quasi-régie) et la régie intéressée (CE, 2010, Dingreville) ?",
+                                options: [
+                                    "La régie intéressée est une gestion déléguée (forme de concession s'il y a transfert de risque) et non une régie directe.",
+                                    "La régie intéressée est réservée à l'état civil.",
+                                    "La régie directe est confiée à une association loi 1901.",
+                                    "Il n'y a aucune différence."
+                                ],
+                                correct: 0,
+                                explain: "Cours p. 22 : Ne pas confondre régie directe (gestion par la personne publique elle-même) et régie intéressée."
                             }
                         ]
                     },
                     {
                         id: "sp_3",
-                        icon: "⚖️",
-                        title: "Les 3 Lois de Rolland",
+                        icon: "🤝",
+                        title: "1.3 Concessions, DSP, Marchés & Redevances",
                         exercises: [
                             {
+                                type: "teach",
+                                title: "Délégation du SP & Redevances",
+                                html: `
+                                    <div class="teach-def"><strong>Concession de SP (art. L.1121-1 CCP) :</strong> contrat par lequel une personne (en principe publique = autorité concédante) confie la gestion d'un SP à une personne privée ou publique (concessionnaire) en lui <strong>transférant le risque d'exploitation</strong>, en contrepartie du droit d'exploiter le service (ou ce droit + un prix).</div>
+                                    <div class="teach-def"><strong>Délégation de SP / DSP (art. L.1121-3 CCP) :</strong> même définition, mais conclue exclusivement par une <strong>collectivité territoriale</strong> (commune, département, région...).</div>
+                                    <div class="teach-def"><strong>Marché de SP :</strong> gestion confiée <strong>sans transfert de risque</strong>, en contrepartie d'une rémunération (un prix) non liée aux résultats de l'exploitation.</div>
+                                    <ul>
+                                        <li><strong>Délégation unilatérale :</strong> par agrément réglementaire (<em>Société Marengo</em> 2017).</li>
+                                        <li><strong>Redevance (<em>SNTA</em> 1958) :</strong> somme demandée à l'usager en contrepartie directe des prestations fournies (3 conditions de légalité : service susceptible par nature de redevance — exclu pour la police ! —, service rendu à l'usager, équivalence avec le coût réel sous contrôle restreint de la disproportion manifeste).</li>
+                                    </ul>
+                                `
+                            },
+                            {
                                 type: "cloze",
-                                prompt: "Complétez les définitions de Continuité et Mutabilité :",
-                                parts: ["Principe de continuité : règle selon lequel le fonctionnement du service public doit être assuré de manière ", ". Principe de mutabilité : la personne en charge peut et parfois doit modifier ses règles d'organisation en vue de le rendre plus ", "."],
-                                answers: ["régulière ou constante", "efficace ou plus attractif"],
-                                bank: ["régulière ou constante", "efficace ou plus attractif", "gratuite et universelle", "rentable"]
+                                prompt: "Complétez la définition du Contrat de Concession de SP (art. L.1121-1 CCP) :",
+                                parts: ["Tout contrat par lequel une personne confie la gestion d’un service public à une personne privée ou publique, tout en lui ", ", en contrepartie soit ", ", soit de ce droit assorti d’un prix."],
+                                answers: ["transférant le risque lié à l’exploitation du service", "du droit d’exploiter le service"],
+                                bank: ["transférant le risque lié à l’exploitation du service", "du droit d’exploiter le service", "garantissant un prix fixe", "versant une redevance fiscale"]
                             },
                             {
-                                type: "match",
-                                prompt: "Associez chaque arrêt du Service Public au principe qu'il consacre :",
-                                pairs: [
-                                    { left: "CE, 13 juin 1980, Mme Bonjean", right: "Principe de continuité du service public" },
-                                    { left: "CE, 27 janv. 1961, Vannier", right: "Principe d'adaptation ou de mutabilité" },
-                                    { left: "CE, 9 mars 1951, Société des concerts", right: "Principe d'égalité devant le service public" },
-                                    { left: "CE, 10 mai 1974, Denoyez et Chorques", right: "Modulations tarifaires conformes à l'égalité" }
-                                ]
+                                type: "cloze",
+                                prompt: "Complétez la définition de la Délégation de SP (art. L.1121-3 CCP) et du Marché de SP :",
+                                parts: ["La DSP est conclue par une ", " avec transfert de risque. Le marché de SP confie la gestion ", ", en contrepartie d'une rémunération qui ", " aux résultats de l'exploitation."],
+                                answers: ["collectivité territoriale", "sans transfert de risque", "n’est pas liée"],
+                                bank: ["collectivité territoriale", "sans transfert de risque", "n’est pas liée", "personne privée", "est indexée"]
                             },
                             {
-                                type: "tf",
-                                prompt: "Affirmation : En vertu du principe d'égalité devant le service public, il est absolument interdit de pratiquer des tarifs différents entre usagers d'un même service public.",
-                                correct: false,
-                                explain: "Inexact ! D'après l'arrêt Denoyez et Chorques (1974), des différences de traitement sont admises en cas de situations objectivement différentes ou de nécessité d'intérêt général (ou si la loi le prévoit)."
-                            },
-                            {
-                                type: "qcm",
-                                prompt: "Que signifie précisément le principe de continuité du service public ?",
-                                options: [
-                                    "Que le service public doit fonctionner continuellement (de manière régulière ou constante, en tolérant les interruptions impossibles à éviter).",
-                                    "Que le service public doit fonctionner continûment (sans aucune interruption possible, même la nuit).",
-                                    "Qu'il est interdit de supprimer un service public même par la loi.",
-                                    "Que toute grève est interdite dans tous les services publics."
-                                ],
-                                correct: 0,
-                                explain: "Nuance capitale du cours (pp. 40-41) : « continuellement » (régulier/constant) et non « continûment » (jamais d'interruption)."
+                                type: "cloze",
+                                prompt: "Complétez la définition officielle des Redevances :",
+                                parts: ["Constituent des redevances les sommes demandées à des usagers en vue de couvrir les charges d'un service public déterminé, et qui trouvent leur ", " directe dans ", " fournies par le service."],
+                                answers: ["contrepartie", "des prestations"],
+                                bank: ["contrepartie", "des prestations", "contribution fiscale", "des subventions"]
                             },
                             {
                                 type: "qcm",
-                                prompt: "Dans la fonction publique de l'État, quelle règle s'applique aux retenues sur traitement pour fait de grève (CE, 1978, Omont) ?",
+                                prompt: "Qui peut conclure un contrat de Délégation de Service Public (DSP, art. L.1121-3 CCP) ?",
                                 options: [
-                                    "La règle du trentième indivisible : retenue d'1/30e par jour de grève (y compris week-end compris entre le début et la reprise), ce qui n'est pas une sanction disciplinaire.",
-                                    "Une retenue strictement proportionnelle à la minute près.",
-                                    "Une amende pénale prononcée par le tribunal administratif.",
-                                    "Aucune retenue n'est autorisée car la grève est constitutionnelle."
+                                    "Uniquement les collectivités territoriales (communes, départements, régions...).",
+                                    "L'État uniquement.",
+                                    "Les établissements publics nationaux uniquement.",
+                                    "Les sociétés anonymes entre elles."
                                 ],
                                 correct: 0,
-                                explain: "Arrêt Omont (1978) : la règle du 1/30e indivisible découle de l'absence de service fait, ce n'est pas une sanction disciplinaire."
-                            },
-                            {
-                                type: "qcm",
-                                prompt: "Concernant la laïcité dans l'enseignement public, quelle affirmation est exacte ?",
-                                options: [
-                                    "Les élèves des écoles/collèges/lycées peuvent porter des signes discrets (pas ostensibles), les étudiants peuvent porter des signes ostensibles (sauf stage à l'hôpital public), mais les agents publics ne peuvent porter aucun signe même discret.",
-                                    "Les étudiants à l'université sont soumis à la loi du 15 mars 2004 interdisant tout signe ostensible.",
-                                    "Les enseignants peuvent porter un signe religieux discret.",
-                                    "Les élèves du lycée ne peuvent porter aucun signe même discret."
-                                ],
-                                correct: 0,
-                                explain: "Cours p. 48 : Loi 2004 (élèves primaire/secondaire) ; étudiants libres sauf stage hospitalier (Mme A., 2017) ; agents publics : interdiction totale même d'un signe discret (Mlle Marteaux, 2000)."
+                                explain: "Cours p. 27 : La seule différence posée par le CCP entre concession et DSP est que la DSP est conclue par une collectivité territoriale."
                             }
                         ]
                     },
                     {
                         id: "sp_4",
-                        icon: "✍️",
-                        title: "Rédaction : Service Public",
+                        icon: "🏭",
+                        title: "1.4 La Summa Divisio SPA / SPIC",
                         exercises: [
                             {
-                                type: "qcm",
-                                prompt: "Avant de rédiger : Quelles sont les deux règles éliminatoires du Pr. Coulibaly ?",
-                                options: [
-                                    "Pas de définition exacte lorsqu'il en faut, pas de moyenne ; pas d'arrêt pertinent lorsqu'il en faut, pas de moyenne.",
-                                    "Pas de plan en 3 parties, pas de moyenne.",
-                                    "Pas de citation latine, pas de moyenne.",
-                                    "Uniquement connaître les dates des arrêts."
-                                ],
-                                correct: 0,
-                                explain: "Toujours annoncer « Définition : ... » et citer les arrêts attendus (version intégrale ou abrégée autorisée)."
+                                type: "teach",
+                                title: "SPA vs SPIC : Distinction, Critères & Conséquences",
+                                html: `
+                                    <ul>
+                                        <li><strong>Caractère exhaustif (<em>TC, 1983, Gambini</em>) :</strong> tout SP est nécessairement soit SPA, soit SPIC. Tant une personne publique qu'une personne privée peut gérer un SPA ou un SPIC.</li>
+                                        <li><strong>Conséquences juridiques :</strong> <strong>SPA</strong> → globalement droit administratif et juge administratif ; <strong>SPIC</strong> → globalement droit privé et juge judiciaire.</li>
+                                        <li><strong>Qualification textuelle :</strong> le juge applique la qualification donnée par une <strong>loi</strong>, mais requalifie une qualification <strong>réglementaire</strong> erronée (<em>Distilleries bretonnes</em> 1968 ; <em>Berger</em> 1986).</li>
+                                        <li><strong>En l'absence de loi — 3 critères de l'arrêt <em>USIA</em> (1956) :</strong> (1) <em>Objet</em> du SP ; (2) <em>Origine des ressources</em> (redevances vs impôts/subventions) ; (3) <em>Modalités de fonctionnement</em> (comme une entreprise privée ou non).</li>
+                                        <li><strong>Exemples :</strong> SPIC = eau (<em>Alberti-Scott</em>), pistes de ski (<em>Beaufils</em>), ordures ménagères financées par redevance (<em>Hofmiller</em>). SPA = autoroutes même concédées avec péages (<em>Escota</em>), piscines municipales (<em>Centre Léman</em>).</li>
+                                    </ul>
+                                `
                             },
                             {
+                                type: "cloze",
+                                prompt: "Complétez les définitions de SPA et SPIC :",
+                                parts: ["Un SPA est un service public qui, par son objet, l’origine de ses ressources et les modalités de son fonctionnement, ", " d’une entreprise privée. Un SPIC ", " à une entreprise privée."],
+                                answers: ["se distingue", "ressemble"],
+                                bank: ["se distingue", "ressemble", "dépend", "s'oppose légalement"]
+                            },
+                            {
+                                type: "match",
+                                prompt: "Reliez les arrêts SPA / SPIC à leur apport exact :",
+                                pairs: [
+                                    { left: "TC, 22 janv. 1921, Bac d'Éloka", right: "Consécration de la distinction SPA / SPIC" },
+                                    { left: "CE, Ass., 16 nov. 1956, USIA", right: "Les 3 critères (objet, ressources, fonctionnement)" },
+                                    { left: "TC, 4 juill. 1983, Gambini", right: "Caractère exhaustif (tout SP est SPA ou SPIC)" },
+                                    { left: "TC, 24 juin 1968, Distilleries bretonnes", right: "Le juge requalifie un texte réglementaire erroné" }
+                                ]
+                            },
+                            {
+                                type: "tf",
+                                prompt: "Affirmation : Une personne privée ne peut jamais gérer un SPA, et une personne publique ne peut jamais gérer un SPIC.",
+                                correct: false,
+                                explain: "Inexact ! Tant une personne publique qu'une personne privée peut gérer un SPA comme un SPIC (cours p. 38)."
+                            }
+                        ]
+                    },
+                    {
+                        id: "sp_5",
+                        icon: "⚖️",
+                        title: "1.5 Les 3 Lois de Rolland & Laïcité",
+                        exercises: [
+                            {
+                                type: "teach",
+                                title: "Continuité, Mutabilité, Égalité, Laïcité & Emplois Publics",
+                                html: `
+                                    <p>Applicables à <strong>tous les SP</strong> (SPA et SPIC, personnes publiques ou privées) :</p>
+                                    <ul>
+                                        <li><strong>1. Continuité (<em>CE, 1980, Mme Bonjean</em>) :</strong> fonctionner <strong>continuellement</strong> (régulier/constant, tolérant les interruptions inévitables) ≠ <em>continûment</em>. Conciliation avec le droit de grève (<em>Dehaene</em> 1950) : préavis, interdiction dans certains SP vitaux (police, justice), service minimum, retenue du <strong>trentième indivisible</strong> en FPE (<em>Omont</em> 1978, non disciplinaire).</li>
+                                        <li><strong>2. Mutabilité / Adaptation (<em>CE, 1961, Vannier</em>) :</strong> aucun droit acquis au maintien du SP ou de ses règles ; accès normal à préserver (<em>Vincent</em> 1969).</li>
+                                        <li><strong>3. Égalité (<em>CE, 1951, Société des concerts</em> ; <em>CE, 1974, Denoyez</em>) :</strong> 3 cas de traitement différencié légal (loi, différence de situation appréciable et proportionnée, nécessité d'intérêt général), mais jamais d'obligation (<em>Baxter</em> 1997).</li>
+                                        <li><strong>Corollaires :</strong> <strong>Laïcité</strong> (élèves primaire/secondaire : signes discrets OK, ostensibles interdits [loi 2004] ; étudiants : liberté même ostensible sauf stage hôpital public [<em>Mme A</em> 2017] ; agents publics : aucun signe même discret [<em>Mlle Marteaux</em> 2000]). <strong>Égal accès aux emplois publics</strong> (<em>Barel</em> 1954, ni discriminations négatives ni positives).</li>
+                                    </ul>
+                                `
+                            },
+                            {
+                                type: "cloze",
+                                prompt: "Complétez les 3 définitions des Lois de Rolland :",
+                                parts: ["Continuité : fonctionnement assuré de manière ", ". Mutabilité : modifier ses règles en vue de le rendre ", ". Égalité : traiter ", " les usagers de ce service public."],
+                                answers: ["régulière ou constante", "plus efficace ou plus attractif", "d’une manière identique"],
+                                bank: ["régulière ou constante", "plus efficace ou plus attractif", "d’une manière identique", "gratuite", "continûment"]
+                            },
+                            {
+                                type: "match",
+                                prompt: "Associez chaque arrêt des Lois de Rolland à son principe :",
+                                pairs: [
+                                    { left: "CE, 13 juin 1980, Mme Bonjean", right: "Principe de continuité du service public" },
+                                    { left: "CE, 27 janv. 1961, Vannier", right: "Principe de mutabilité (pas de droits acquis)" },
+                                    { left: "CE, 9 mars 1951, Société des concerts", right: "Principe d'égalité devant le service public (PGD)" },
+                                    { left: "CE, 10 mai 1974, Denoyez et Chorques", right: "Cas de traitement différencié légal (tarifs)" }
+                                ]
+                            },
+                            {
+                                type: "qcm",
+                                prompt: "Dans la fonction publique de l'État, comment s'applique la retenue sur traitement pour grève (CE, 1978, Omont) ?",
+                                options: [
+                                    "Règle du trentième indivisible : 1/30e par jour de grève (y compris week-end intercalé), sans caractère disciplinaire.",
+                                    "Retenue strictement proportionnelle aux minutes non travaillées.",
+                                    "C'est une sanction disciplinaire du premier groupe.",
+                                    "Aucune retenue n'est possible."
+                                ],
+                                correct: 0,
+                                explain: "Cours p. 42 : Règle du 1/30e indivisible (conséquence de l'absence de service fait, non disciplinaire)."
+                            },
+                            {
+                                type: "qcm",
+                                prompt: "Laïcité à l'école et à l'université : quelle affirmation est exacte ?",
+                                options: [
+                                    "Les élèves du secondaire peuvent porter des signes discrets (pas ostensibles), les étudiants ont le droit aux signes ostensibles (sauf stage en hôpital public), et les agents publics n'ont droit à aucun signe même discret.",
+                                    "Les étudiants à l'université sont soumis à la loi du 15 mars 2004.",
+                                    "Les enseignants peuvent porter un signe discret.",
+                                    "Tous les usagers sont soumis à une neutralité absolue."
+                                ],
+                                correct: 0,
+                                explain: "Cours p. 48 : Mlle Marteaux (2000) pour les agents ; loi 2004 pour les élèves ; Mme A (2017) pour les étudiants."
+                            }
+                        ]
+                    },
+                    {
+                        id: "sp_6",
+                        icon: "✍️",
+                        title: "1.6 Rédaction & Oral : Service Public",
+                        exercises: [
+                            {
                                 type: "write",
-                                prompt: "Question type examen : « L'usager d'un service public dispose-t-il d'un droit acquis au maintien des règles de fonctionnement de ce service ? » (Répondez directement, donnez la définition utile et citez l'arrêt).",
+                                prompt: "Question type examen : « L'usager d'un service public dispose-t-il d'un droit acquis au maintien des règles de fonctionnement de ce service ? » (Réponse directe + définitions + arrêt).",
                                 keywords: ["non", "mutabilité", "adaptation", "vannier", "service public"],
-                                modelAnswer: "Non, cette affirmation est inexacte parce que le service public est régi par le principe d'adaptation ou de mutabilité.\n\nDéfinition : Un service public est une activité exercée par une personne publique ou par une personne privée, avec l’habilitation et sous le contrôle d'une personne publique, en vue, principalement, de répondre à un besoin d'intérêt général.\n\nDéfinition : Le principe d'adaptation ou de mutabilité est le principe selon lequel la personne en charge d'un service public peut et, parfois, doit modifier ses règles d'organisation ou de fonctionnement en vue de le rendre plus efficace ou plus attractif.\n\nRéférence jurisprudentielle : CE, Sect., 27 janvier 1961, Vannier (ou Arrêt Vannier). L'usager n'a donc aucun droit acquis au maintien du service ou de ses modalités."
+                                modelAnswer: "Non, cette affirmation est inexacte parce que le service public est régi par le principe d'adaptation ou de mutabilité.\n\nDéfinition : Un service public est une activité exercée par une personne publique ou par une personne privée, avec l’habilitation et sous le contrôle d'une personne publique, en vue, principalement, de répondre à un besoin d'intérêt général.\n\nDéfinition : Le principe d'adaptation ou de mutabilité est le principe selon lequel la personne en charge d'un service public peut et, parfois, doit modifier ses règles d'organisation ou de fonctionnement en vue de le rendre plus efficace ou plus attractif.\n\nRéférence jurisprudentielle : CE, Sect., 27 janvier 1961, Vannier (ou Arrêt Vannier)."
                             }
                         ]
                     }
                 ]
             },
+
+            // ========================================================================
+            // UNITÉ 2 : LA POLICE ADMINISTRATIVE (6 ÉTAPES — HORS II-B-2)
+            // ========================================================================
             {
                 id: "unit_police",
                 themeClass: "theme-police",
                 tag: "Unité 2 • Sauf II-B-2 exclu",
                 title: "La Police Administrative",
-                subtitle: "Ordre public, PA/PJ, concours de polices et contrôle du juge",
+                subtitle: "Ordre public, PA/PJ, autorités, concours et contrôle normal",
                 nodes: [
                     {
                         id: "pol_1",
                         icon: "🛡️",
-                        title: "Notion & Ordre Public",
+                        title: "2.1 Notion, Spécificités & Ordre Public",
                         exercises: [
                             {
-                                type: "cloze",
-                                prompt: "Complétez la définition officielle de la Police Administrative :",
-                                parts: ["C'est une activité qui vise à assurer le maintien de ", ", sans tendre à ", " ou à l'arrestation des auteurs d'une ", "."],
-                                answers: ["l'ordre public", "la recherche", "infraction déterminée"],
-                                bank: ["l'ordre public", "la recherche", "infraction déterminée", "la sanction pénale", "l'intérêt financier"]
+                                type: "teach",
+                                title: "La Police Administrative & le Contenu de l'Ordre Public",
+                                html: `
+                                    <div class="teach-def"><strong>Police administrative :</strong> C'est une activité qui vise à assurer le maintien de l'ordre public, sans tendre à la recherche ou à l'arrestation des auteurs d'une infraction déterminée.</div>
+                                    <ul>
+                                        <li><strong>Un service public particulier à 2 égards :</strong> (1) <strong>Interdiction de déléguer</strong> purement et simplement à une personne privée (<em>CE, Ass., 17 juin 1932, Ville de Castelnaudary</em>) ; (2) <strong>Gratuité de principe</strong> (financée par l'impôt, pas de redevance).</li>
+                                        <li><strong>Ordre public en PAG (3 éléments matériels + 1 immatériel) :</strong> sécurité publique, tranquillité publique, salubrité publique (art. L.2212-2 CGCT) + <strong>respect de la dignité de la personne humaine</strong> (<em>CE, Ass., 27 oct. 1995, Commune de Morsang-sur-Orge</em> — même sans circonstances locales et même avec consentement !).</li>
+                                        <li><strong>Moralité publique :</strong> exclue en tant que telle en PAG (<em>Films Lutetia</em> 1959 était un arrêt d'espèce), mais parfois admise dans certaines PAS.</li>
+                                    </ul>
+                                `
                             },
                             {
                                 type: "cloze",
-                                prompt: "Complétez les 5 composantes de l'Ordre Public :",
-                                parts: ["L'ordre public recouvre : la sécurité publique, la ", ", la salubrité publique ainsi que la ", " et le respect de la ", "."],
-                                answers: ["tranquillité publique", "moralité publique", "dignité de la personne humaine"],
-                                bank: ["tranquillité publique", "moralité publique", "dignité de la personne humaine", "rentabilité économique", "liberté contractuelle"]
+                                prompt: "Complétez les définitions de Police Administrative et d'Ordre Public :",
+                                parts: ["La PA vise à assurer le maintien de ", ", sans tendre à la recherche d'une ", ". L'ordre public recouvre : sécurité, tranquillité, salubrité ainsi que la moralité publique et le respect de la ", "."],
+                                answers: ["l'ordre public", "infraction déterminée", "dignité de la personne humaine"],
+                                bank: ["l'ordre public", "infraction déterminée", "dignité de la personne humaine", "sérénité publique", "rentabilité"]
                             },
                             {
-                                type: "match",
-                                prompt: "Distinction Police Administrative (PA) / Police Judiciaire (PJ) :",
-                                pairs: [
-                                    { left: "CE, 11 mai 1951, Consorts Baud", right: "En l'espèce : Police Judiciaire (recherche d'auteurs d'infraction)" },
-                                    { left: "TC, 7 juin 1951, Dame Noualek", right: "En l'espèce : Police Administrative (mission préventive)" },
-                                    { left: "Critère finaliste (but de l'opération)", right: "Préventif (PA) vs Répressif / Infraction déterminée (PJ)" },
-                                    { left: "Compétence juridictionnelle", right: "Juge administratif (PA) vs Juge judiciaire (PJ)" }
-                                ]
+                                type: "qcm",
+                                prompt: "Pour quelles deux raisons la police administrative est-elle un service public particulier ?",
+                                options: [
+                                    "Elle ne peut pas être déléguée purement et simplement à une personne privée (Castelnaudary) et elle est gratuite en principe (pas de redevance).",
+                                    "Elle est gérée par des sociétés privées et financée par des péages.",
+                                    "Elle relève toujours du juge judiciaire et de la région.",
+                                    "Elle n'a aucun but d'intérêt général."
+                                ],
+                                correct: 0,
+                                explain: "Cours p. 8 (Question plausible n°1) : interdiction de délégation à une personne privée + gratuité de principe."
+                            },
+                            {
+                                type: "tf",
+                                prompt: "Affirmation : D'après l'arrêt Morsang-sur-Orge (1995), le maire ne peut interdire une attraction portant atteinte à la dignité humaine que s'il démontre des circonstances locales particulières et l'absence de consentement du participant.",
+                                correct: false,
+                                explain: "Inexact ! Le Conseil d'État juge que l'atteinte à la dignité humaine suffit même en l'absence de circonstances locales particulières et même si l'intéressé était consentant et rémunéré."
                             }
                         ]
                     },
                     {
                         id: "pol_2",
-                        icon: "📜",
-                        title: "Autorités, Concours & Délégation",
+                        icon: "🔍",
+                        title: "2.2 Distinction PA / PJ",
                         exercises: [
                             {
+                                type: "teach",
+                                title: "Police Administrative (PA) vs Police Judiciaire (PJ)",
+                                html: `
+                                    <ul>
+                                        <li><strong>Triple intérêt de la distinction :</strong> (1) <em>Droit et juge compétent</em> : PA = DA/JA ; PJ = droit privé/JJ ; (2) <em>Imputation</em> : PA = État, commune ou département (<strong>jamais la région</strong>) ; PJ = <strong>toujours l'État</strong> ; (3) <em>Procédure</em> distincte.</li>
+                                        <li><strong>Critère téléologique (finaliste) :</strong> relation à une <strong>infraction déterminée</strong> (<em>CE, 1951, Consorts Baud</em> = PJ ; <em>TC, 1951, Dame Noualek</em> = PA). Même une infraction sur le point d'être commise (<em>TC, 1955, Dame Barbier</em>) ou imaginaire relève de la PJ !</li>
+                                        <li><strong>Critère organique inopérant :</strong> les mêmes agents (policiers, gendarmes) font tantôt de la PA, tantôt de la PJ. La PA est à la fois <strong>préventive</strong> et parfois <strong>répressive non pénale</strong>.</li>
+                                        <li><strong>Opérations mixtes (<em>TC, 1978, Société le Profil</em> ; <em>CE, 1981, Ferran</em>) :</strong> compétence déterminée par l'opération qui est <strong>essentiellement à l'origine du préjudice</strong>.</li>
+                                    </ul>
+                                `
+                            },
+                            {
+                                type: "match",
+                                prompt: "Reliez chaque arrêt à sa portée sur la distinction PA / PJ :",
+                                pairs: [
+                                    { left: "CE, 11 mai 1951, Consorts Baud", right: "En l'espèce : Police Judiciaire (infraction déterminée)" },
+                                    { left: "TC, 7 juin 1951, Dame Noualek", right: "En l'espèce : Police Administrative (préventive)" },
+                                    { left: "TC, 27 juin 1955, Dame Barbier", right: "Infraction sur le point d'être commise = PJ" },
+                                    { left: "TC, 12 juin 1978, Société le Profil", right: "Opération mixte : juge compétent selon l'origine essentielle du préjudice" }
+                                ]
+                            },
+                            {
+                                type: "qcm",
+                                prompt: "Au nom de quelles personnes publiques la police administrative peut-elle être exercée ?",
+                                options: [
+                                    "L'État, la commune ou le département (jamais la région).",
+                                    "Uniquement l'État (comme la police judiciaire).",
+                                    "L'État, la commune, le département et la région.",
+                                    "Uniquement les communes."
+                                ],
+                                correct: 0,
+                                explain: "Cours p. 18 : La région n'a aucun pouvoir de police administrative. La PJ s'exerce toujours au nom de l'État."
+                            }
+                        ]
+                    },
+                    {
+                        id: "pol_3",
+                        icon: "🚦",
+                        title: "2.3 Autorités de Police & Circulation",
+                        exercises: [
+                            {
+                                type: "teach",
+                                title: "Répartition des Pouvoirs de Police & Circulation",
+                                html: `
+                                    <ul>
+                                        <li><strong>4 autorités de PAG seulement :</strong>
+                                            <br>1. <strong>Premier ministre :</strong> pouvoir propre sur tout le territoire sans habilitation législative, par <strong>décret</strong> (<em>CE, 8 août 1919, Labonne</em>).
+                                            <br>2. <strong>Maire :</strong> sur la commune par <strong>arrêté</strong> (circulation : voies communales + portions de RN et RD <strong>à l'intérieur de l'agglomération</strong>). Cas particulier à Paris (partage avec le préfet de police).
+                                            <br>3. <strong>Président du conseil départemental :</strong> circulation sur les <strong>RD hors agglomération</strong>.
+                                            <br>4. <strong>Préfet de département :</strong> circulation sur les <strong>RN hors agglomération</strong> + pouvoir de <strong>substitution</strong> au maire (2+ communes ou carence après mise en demeure) + tranquillité/grands rassemblements en commune à police étatisée.</li>
+                                        <li><strong>Ni le Président de la République, ni les ministres, ni le président du conseil régional</strong> n'ont de PAG (les ministres n'ont que des PAS).</li>
+                                    </ul>
+                                `
+                            },
+                            {
+                                type: "qcm",
+                                prompt: "Qui détient des pouvoirs de Police Administrative Générale (PAG) ?",
+                                options: [
+                                    "Uniquement : le Premier ministre, le préfet de département, le maire et le président du conseil départemental.",
+                                    "Le Premier ministre, le ministre de l'Intérieur et le président du conseil régional.",
+                                    "Le Président de la République et les maires uniquement.",
+                                    "Toutes les autorités administratives sans exception."
+                                ],
+                                correct: 0,
+                                explain: "Cours p. 24 (Question plausible n°13) : Liste courte de 4 autorités uniquement."
+                            },
+                            {
+                                type: "qcm",
+                                prompt: "Sur quelles voies le maire exerce-t-il la police de la circulation ?",
+                                options: [
+                                    "Les voies communales (dedans et hors agglomération) et les portions de RN et RD situées à l'intérieur de son agglomération.",
+                                    "Uniquement les voies communales, jamais les routes départementales ou nationales.",
+                                    "Toutes les routes nationales même hors agglomération.",
+                                    "Aucune route départementale."
+                                ],
+                                correct: 0,
+                                explain: "Cours p. 25 (Question plausible n°6) : RN/RD en agglomération = maire ; hors agglomération = préfet (RN) et président du CD (RD)."
+                            }
+                        ]
+                    },
+                    {
+                        id: "pol_4",
+                        icon: "📢",
+                        title: "2.4 Manifestations & Concours de Polices",
+                        exercises: [
+                            {
+                                type: "teach",
+                                title: "Manifestations sur la Voie Publique & Concours de Polices",
+                                html: `
+                                    <ul>
+                                        <li><strong>Manifestations :</strong> liberté rattachée au droit d'expression collective. Régime de <strong>simple déclaration préalable</strong> (3 jours francs au moins, 15 au plus) — <strong>jamais d'autorisation</strong> ! Pouvoir d'interdire : maire (commune normale) ou préfet de département (police d'État), <strong>jamais le ministre de l'Intérieur</strong>.</li>
+                                    </ul>
+                                    <div class="teach-def"><strong>Concours des pouvoirs de police :</strong> Il y a concours des pouvoirs de police lorsque différentes autorités prennent des mesures de police administrative relativement aux mêmes circonstances de fait.</div>
+                                    <ul>
+                                        <li><strong>Concours PAG / PAG (<em>Néris-les-Bains</em> 1902 ; <em>Labonne</em> 1919) :</strong> l'autorité inférieure <strong>ne peut qu'aggraver</strong> si les circonstances locales le justifient, jamais assouplir.</li>
+                                        <li><strong>Concours PAS (PM) / PAG (Maire) en urgence sanitaire (<em>Commune de Sceaux</em> 2020) :</strong> le maire ne peut ajouter des mesures que si (1) raisons impérieuses locales ET (2) sans compromettre cohérence/efficacité des mesures nationales.</li>
+                                    </ul>
+                                `
+                            },
+                            {
                                 type: "cloze",
-                                prompt: "Complétez la définition du Concours des pouvoirs de police :",
+                                prompt: "Complétez la définition officielle du Concours des pouvoirs de police :",
                                 parts: ["Il y a concours des pouvoirs de police lorsque ", " prennent des mesures de police administrative relativement aux ", "."],
                                 answers: ["différentes autorités", "mêmes circonstances de fait"],
                                 bank: ["différentes autorités", "mêmes circonstances de fait", "des personnes privées", "infractions pénales"]
                             },
                             {
                                 type: "match",
-                                prompt: "Associez chaque arrêt de Police Administrative à sa règle :",
+                                prompt: "Reliez chaque arrêt à sa règle sur la délégation et le concours :",
                                 pairs: [
-                                    { left: "CE, 17 juin 1932, Ville de Castelnaudary", right: "Impossibilité légale de déléguer la police à une personne privée" },
-                                    { left: "CE, 8 août 1919, Labonne", right: "Pouvoir de police générale du chef de l'État / Premier ministre" },
-                                    { left: "CE, 18 avril 1902, Commune de Néris-les-Bains", right: "Le maire peut aggraver une mesure de police générale si circonstances locales" },
-                                    { left: "CE, 19 mai 1933, Benjamin", right: "Contrôle de proportionnalité sur les mesures de police" }
+                                    { left: "CE, 17 juin 1932, Ville de Castelnaudary", right: "Impossibilité de déléguer la PA à une personne privée" },
+                                    { left: "CE, 8 août 1919, Labonne", right: "Pouvoir propre de PAG du Premier ministre" },
+                                    { left: "CE, 18 avril 1902, Néris-les-Bains", right: "Le maire ne peut qu'aggraver une mesure de PAG supérieure" },
+                                    { left: "CE, réf., 17 avril 2020, Commune de Sceaux", right: "Conditions du concours PAS nationale / PAG municipale" }
                                 ]
                             },
                             {
-                                type: "tf",
-                                prompt: "Affirmation : Une commune peut confier par contrat l'exercice de ses pouvoirs de police municipale à une société de sécurité privée.",
-                                correct: false,
-                                explain: "Inexact ! D'après l'arrêt CE, 17 juin 1932, Ville de Castelnaudary, il est légalement impossible de déléguer l'exercice de la police administrative à une personne privée."
-                            },
-                            {
                                 type: "qcm",
-                                prompt: "Pour organiser une manifestation sur la voie publique en France, quel régime juridique s'applique ?",
+                                prompt: "Pour organiser une manifestation sur la voie publique, quelle démarche est exigée par la loi ?",
                                 options: [
-                                    "Une simple déclaration préalable (3 à 15 jours francs avant), l'interdiction relevant du maire ou du préfet (commune à police d'État), jamais du ministre de l'Intérieur.",
-                                    "Une autorisation préalable obligatoire délivrée par le ministre de l'Intérieur.",
-                                    "Aucune démarche n'est requise.",
-                                    "Une autorisation du président du conseil régional."
+                                    "Déposer une simple déclaration préalable (3 à 15 jours francs avant).",
+                                    "Obtenir une autorisation expresse du ministre de l'Intérieur.",
+                                    "Obtenir un vote du conseil municipal.",
+                                    "Aucune formalité."
                                 ],
                                 correct: 0,
-                                explain: "Cours p. 28 (art. L. 211-1 CSI) : jamais d'autorisation, mais une simple déclaration préalable. Seul le maire (ou préfet en commune à police d'État) peut l'interdire."
-                            },
-                            {
-                                type: "qcm",
-                                prompt: "En matière de police de la circulation, quelle autorité est compétente sur les routes départementales À L'INTÉRIEUR d'une agglomération ?",
-                                options: [
-                                    "Le maire (compétent sur les voies communales et sur les RD/RN à l'intérieur de l'agglomération).",
-                                    "Le président du conseil départemental (compétent uniquement hors agglomération pour les RD).",
-                                    "Le préfet (compétent hors agglomération pour les RN).",
-                                    "Le président du conseil régional."
-                                ],
-                                correct: 0,
-                                explain: "Cours p. 25 : à l'intérieur de l'agglomération, la police de la circulation sur les RD et RN appartient au maire ; hors agglomération, au président du CD (RD) et au préfet (RN)."
+                                explain: "Cours p. 28 : Jamais d'autorisation préalable, mais une simple déclaration."
                             }
                         ]
                     },
                     {
-                        id: "pol_3",
+                        id: "pol_5",
                         icon: "⚖️",
-                        title: "Contrôle du Juge & Exclusions",
+                        title: "2.5 Contrôle du Juge (Hors II-B-2)",
                         exercises: [
                             {
-                                type: "qcm",
-                                prompt: "Selon l'arrêt Benjamin (CE, 19 mai 1933), quel contrôle le juge administratif exerce-t-il sur une mesure d'interdiction de police ?",
-                                options: [
-                                    "Un contrôle de proportionnalité : la mesure doit être adaptée, nécessaire et proportionnée à la menace à l'ordre public.",
-                                    "Aucun contrôle, le maire dispose d'un pouvoir discrétionnaire absolu.",
-                                    "Un contrôle uniquement sur la signature de l'arrêté.",
-                                    "Un contrôle de constitutionnalité a priori."
-                                ],
-                                correct: 0,
-                                explain: "La liberté est la règle, la restriction de police l'exception : la mesure doit être strictement proportionnée à la gravité du trouble (Arrêt Benjamin)."
+                                type: "teach",
+                                title: "Le Triple Test de Proportionnalité en Période Normale",
+                                html: `
+                                    <p>« La liberté est la règle, la restriction de police l'exception » (<em>Baldy</em> 1917). Le contrôle du juge porte sur le <strong>triple test de proportionnalité</strong> (<em>CE, Ass., 26 oct. 2011, Association pour la promotion de l'image</em> ; inspiré de <em>CE, 19 mai 1933, Benjamin</em>) :</p>
+                                    <ul>
+                                        <li><strong>1. Nécessaire :</strong> trouble réel ou menace réelle à l'ordre public (sinon détournement de pouvoir, <em>Pariset</em> 1875). Obligation d'agir si péril grave (<em>Doublet</em> 1959 ; <em>Crégols</em> 2009).</li>
+                                        <li><strong>2. Adaptée :</strong> mesure raisonnablement efficace pour préserver l'OP.</li>
+                                        <li><strong>3. Proportionnée :</strong> n'excède pas ce qu'exige l'OP (pas d'interdiction générale et absolue ; pas de régime d'autorisation préalable non prévu par la loi, <em>Daudignac</em> 1951, sauf domaine public, <em>Autobus antibois</em> 1932).</li>
+                                    </ul>
+                                    <p style="color:var(--duo-red); font-weight:800; margin-top:8px;">⚠️ Rappel : la sous-partie II-B-2 (Périodes exceptionnelles) est EXCLUE de l'examen.</p>
+                                `
                             },
                             {
                                 type: "qcm",
-                                prompt: "Quelle sous-partie du cours sur la police administrative est EXCLUE des révisions par le Pr. Coulibaly ?",
+                                prompt: "Selon une jurisprudence constante (CE, 1933, Benjamin ; CE, Ass., 2011), pour qu'une mesure de police administrative soit légale en période normale, elle doit être :",
                                 options: [
-                                    "II-B-2 : Périodes exceptionnelles et principe du triple test de proportionnalité.",
-                                    "La définition de l'ordre public.",
-                                    "La distinction police administrative / police judiciaire.",
-                                    "Le concours des pouvoirs de police générale."
+                                    "Nécessaire, adaptée et proportionnée.",
+                                    "Juste, acceptée par la population et gratuite.",
+                                    "Générale, absolue et perpétuelle.",
+                                    "Validée par le préfet avant signature."
                                 ],
                                 correct: 0,
-                                explain: "Page 3 du programme officiel : Est exclu des révisions le II-B-2 (Périodes exceptionnelles et triple test de proportionnalité)."
-                            },
-                            {
-                                type: "qcm",
-                                prompt: "En période normale, selon l'arrêt Association pour la promotion de l'image (CE, Ass., 2011), quelles sont les 3 étapes du triple test de proportionnalité ?",
-                                options: [
-                                    "La mesure doit être nécessaire, adaptée et proportionnée à la sauvegarde de l'ordre public.",
-                                    "La mesure doit être juste, populaire et gratuite.",
-                                    "La mesure doit être votée par le Parlement, publiée et motivée.",
-                                    "La mesure doit être générale, absolue et permanente."
-                                ],
-                                correct: 0,
-                                explain: "Triple test (p. 32) : nécessaire (trouble ou menace réelle), adaptée (raisonnablement efficace), proportionnée (n'excédant pas ce qu'exige l'ordre public)."
+                                explain: "Triple test de proportionnalité (p. 32)."
                             },
                             {
                                 type: "tf",
-                                prompt: "Affirmation : Un maire peut soumettre une profession (ex. photographe-filmeur) à un régime d'autorisation préalable même si aucune loi ne le prévoit, en dehors du domaine public.",
+                                prompt: "Affirmation : Si l'arrêté du préfet a permis d'écarter totalement la menace à l'ordre public, il est forcément légal.",
                                 correct: false,
-                                explain: "Inexact ! Arrêt Daudignac (CE, Ass., 1951) : l'autorité de police ne peut soumettre une activité professionnelle à une autorisation ou déclaration préalable non prévue par la loi (sauf occupation du domaine public : Autobus antibois, 1932)."
+                                explain: "Inexact ! Question plausible n°12 : en matière de police, la fin ne justifie pas toujours les moyens ; il faut vérifier qu'elle était nécessaire, adaptée et proportionnée."
                             }
                         ]
                     },
                     {
-                        id: "pol_4",
+                        id: "pol_6",
                         icon: "✍️",
-                        title: "Rédaction : Police Administrative",
+                        title: "2.6 Rédaction & Oral : Police Administrative",
                         exercises: [
                             {
                                 type: "write",
-                                prompt: "Question type examen : « Le maire peut-il assouplir une mesure de police administrative générale prise par le Premier ministre sur l'ensemble du territoire ? » (Réponse directe + définition + arrêt).",
+                                prompt: "Question type examen : « Le maire peut-il assouplir une mesure de police administrative générale prise par le Premier ministre sur l'ensemble du territoire ? » (Réponse directe + définitions + arrêts).",
                                 keywords: ["non", "aggraver", "concours", "néris-les-bains", "labonne", "ordre public"],
-                                modelAnswer: "Non, cette affirmation est inexacte parce qu'en cas de concours des pouvoirs de police administrative générale, l'autorité inférieure (le maire) ne peut pas assouplir ou restreindre la portée d'une mesure prise par l'autorité supérieure ; elle peut seulement l'aggraver si des circonstances locales particulières le justifient.\n\nDéfinition : Il y a concours des pouvoirs de police lorsque différentes autorités prennent des mesures de police administrative relativement aux mêmes circonstances de fait.\n\nDéfinition : La police administrative est une activité qui vise à assurer le maintien de l'ordre public, sans tendre à la recherche ou à l'arrestation des auteurs d'une infraction déterminée.\n\nRéférence jurisprudentielle : Arrêt Commune de Néris-les-Bains (1902) et Arrêt Labonne (1919)."
+                                modelAnswer: "Non, cette affirmation est inexacte parce qu'en cas de concours des pouvoirs de police administrative générale, l'autorité inférieure (le maire) ne peut pas assouplir une mesure prise par l'autorité supérieure ; elle peut seulement l'aggraver si des circonstances locales particulières le justifient.\n\nDéfinition : Il y a concours des pouvoirs de police lorsque différentes autorités prennent des mesures de police administrative relativement aux mêmes circonstances de fait.\n\nDéfinition : La police administrative est une activité qui vise à assurer le maintien de l'ordre public, sans tendre à la recherche ou à l'arrestation des auteurs d'une infraction déterminée.\n\nRéférence jurisprudentielle : Arrêt Commune de Néris-les-Bains (1902) et Arrêt Labonne (1919)."
                             }
                         ]
                     }
                 ]
             },
+
+            // ========================================================================
+            // UNITÉ 3 : LES ACTES ADMINISTRATIFS UNILATÉRAUX (6 ÉTAPES)
+            // ========================================================================
             {
                 id: "unit_aau",
                 themeClass: "theme-aau",
                 tag: "Unité 3 • Toute la section",
                 title: "Les Actes Administratifs Unilatéraux",
-                subtitle: "Notions, actes réglementaires/individuels, circulaires et lignes directrices",
+                subtitle: "Identification, personnes privées, délai franc, silence, circulaires",
                 nodes: [
                     {
                         id: "aau_1",
                         icon: "📄",
-                        title: "Notion d'AAU & Classification",
+                        title: "3.1 Notion d'AAU & Unilatéralité",
                         exercises: [
                             {
+                                type: "teach",
+                                title: "Qu'est-ce qu'un Acte Administratif Unilatéral ?",
+                                html: `
+                                    <div class="teach-def"><strong>Acte administratif unilatéral (AAU) :</strong> Un acte administratif unilatéral est un acte de droit public (non législatif et non juridictionnel) destiné à régir le comportement d’une ou plusieurs personnes qui, tantôt étrangères tantôt associées à son édiction, n’en sont pas, juridiquement, les auteurs.</div>
+                                    <ul>
+                                        <li><strong>Critères inopérants :</strong> (1) le nombre d'auteurs (un arrêté interministériel a plusieurs auteurs mais reste unilatéral) ; (2) le consentement (une nomination de fonctionnaire exige son consentement mais reste unilatérale).</li>
+                                        <li><strong>Critère retenu :</strong> la situation juridique du destinataire (n'en est pas juridiquement l'auteur).</li>
+                                        <li><strong>Dénominations des décisions écrites :</strong> <strong>Décret</strong> (PR ou PM), <strong>Arrêté</strong> (toutes autres autorités administratives), <strong>Délibération</strong> (organes collégiaux).</li>
+                                    </ul>
+                                `
+                            },
+                            {
                                 type: "cloze",
-                                prompt: "Complétez la définition de l'Acte Administratif Unilatéral :",
-                                parts: ["Un AAU est un acte de droit public (non législatif et non juridictionnel) destiné à régir ", " d’une ou plusieurs personnes qui n’en sont pas, juridiquement, ", "."],
+                                prompt: "Complétez la définition officielle de l'Acte Administratif Unilatéral :",
+                                parts: ["Un AAU est un acte de droit public (non législatif et non juridictionnel) destiné à régir ", " d’une ou plusieurs personnes qui, tantôt étrangères tantôt associées à son édiction, n’en sont pas, juridiquement, ", "."],
                                 answers: ["le comportement", "les auteurs"],
                                 bank: ["le comportement", "les auteurs", "le patrimoine", "les bénéficiaires"]
                             },
                             {
+                                type: "qcm",
+                                prompt: "Parmi les affirmations suivantes sur l'unilatéralité, lesquelles sont exactes ?",
+                                options: [
+                                    "Un acte à plusieurs auteurs peut être unilatéral, et un acte unilatéral peut être pris avec le consentement de son destinataire.",
+                                    "Tout acte à plusieurs auteurs est nécessairement un contrat.",
+                                    "Un acte unilatéral ne requiert jamais le consentement du destinataire.",
+                                    "Seul le Premier ministre prend des arrêtés."
+                                ],
+                                correct: 0,
+                                explain: "Question plausible n°2 (p. 45) : arrêté interministériel = plusieurs auteurs mais unilatéral ; nomination = consentement mais unilatéral."
+                            }
+                        ]
+                    },
+                    {
+                        id: "aau_2",
+                        icon: "🏢",
+                        title: "3.2 AAU vs Actes de Droit Privé",
+                        exercises: [
+                            {
+                                type: "teach",
+                                title: "Actes des Personnes Publiques vs Personnes Privées",
+                                html: `
+                                    <ul>
+                                        <li><strong>1. Personnes publiques :</strong> principe organique = AAU. <strong>2 exceptions (actes de droit privé) :</strong> les actes <strong>non réglementaires</strong> pris pour la gestion du domaine privé (<em>Dame Grand d'Esnon</em> 1931) ou pour la gestion d'un SPIC (<em>Commune de Golbey</em> 1957).</li>
+                                        <li><strong>2. Personnes privées :</strong> principe organique = actes de droit privé. <strong>2 exceptions (AAU, dotées de PPP) :</strong> uniquement si elles gèrent un SP :
+                                            <br>— <strong>SPA :</strong> actes <strong>individuels ou réglementaires</strong> relatifs à la gestion du SPA (<em>CE, Sect., 13 janv. 1961, Magnier</em>).
+                                            <br>— <strong>SPIC :</strong> uniquement les actes <strong>réglementaires</strong> relatifs à l'<strong>organisation</strong> du SPIC (<em>TC, 15 janv. 1968, Époux Barbier</em>).</li>
+                                        <li><strong>Nuance (<em>TC, 2016, Comité d'établissement UCF</em>) :</strong> l'organisation interne de la personne (publique ou privée) relève du droit privé (JJ), seule l'organisation du SP lui-même relève du JA.</li>
+                                    </ul>
+                                `
+                            },
+                            {
+                                type: "match",
+                                prompt: "Reliez chaque arrêt à sa règle sur la nature de l'acte :",
+                                pairs: [
+                                    { left: "CE, 13 janv. 1961, Magnier", right: "Personne privée gérant un SPA : actes individuels ou réglementaires = AAU" },
+                                    { left: "TC, 15 janv. 1968, Époux Barbier", right: "Personne privée gérant un SPIC : actes réglementaires d'org. du SP = AAU" },
+                                    { left: "CE, 23 juill. 1931, Dame Grand d'Esnon", right: "Acte non réglementaire de gestion du domaine privé = droit privé" },
+                                    { left: "CE, 18 déc. 1957, Commune de Golbey", right: "Acte non réglementaire de gestion d'un SPIC par une PP = droit privé" }
+                                ]
+                            },
+                            {
+                                type: "qcm",
+                                prompt: "Une personne publique peut-elle prendre des actes unilatéraux de droit privé ?",
+                                options: [
+                                    "Oui, lorsqu'elle prend des actes non réglementaires pour la gestion de son domaine privé ou d'un SPIC.",
+                                    "Non, jamais.",
+                                    "Oui, uniquement sous forme de décrets.",
+                                    "Oui, tous ses actes réglementaires sur le domaine privé sont de droit privé."
+                                ],
+                                correct: 0,
+                                explain: "Question plausible n°4 : oui, pour les actes non réglementaires du domaine privé ou des SPIC (les actes réglementaires du domaine privé restent des AAU)."
+                            }
+                        ]
+                    },
+                    {
+                        id: "aau_3",
+                        icon: "📅",
+                        title: "3.3 Réglementaire, Individuel, Délai & Exception",
+                        exercises: [
+                            {
+                                type: "teach",
+                                title: "Classification, Publicité, Délai Franc & Exception d'Illégalité",
+                                html: `
+                                    <div class="teach-def"><strong>Acte individuel :</strong> acte juridique qui a pour destinataires une ou plusieurs personnes qu’il désigne <strong>nommément ou nominativement</strong>.</div>
+                                    <div class="teach-def"><strong>Acte réglementaire :</strong> acte juridique qui a pour destinataires une ou plusieurs personnes qu’il désigne <strong>abstraitement</strong> ou qu’il ne désigne pas explicitement (ex. organisation d'un SP, délégation de signature, décret Défenseur des droits).</div>
+                                    <ul>
+                                        <li><strong>3e catégorie : Décisions d'espèce</strong> (ex. classement/reclassement d'une route, <em>Commune de Coulomby</em> 2009).</li>
+                                        <li><strong>Publicité & Délai de 2 mois (<em>CE, 2001, Vaissière</em>) :</strong> publication (réglementaires) ou notification avec voies et délais de recours (individuels). Le délai franc court à <strong>J+1</strong> et reste recevable le lendemain du <em>dies ad quem</em> (prorogation au 1er jour ouvrable).</li>
+                                        <li><strong>Exception d'illégalité (<em>CE, Ass., 18 mai 2018, CFDT</em>) :</strong> perpétuelle contre un acte réglementaire (mais <strong>vices de forme et de procédure irrecevables</strong>) ; limitée au délai de recours contre un acte non réglementaire.</li>
+                                    </ul>
+                                `
+                            },
+                            {
                                 type: "cloze",
-                                prompt: "Distinguez Acte Individuel et Acte Réglementaire :",
+                                prompt: "Complétez les définitions d'Acte Individuel et d'Acte Réglementaire :",
                                 parts: ["Un acte individuel désigne ses destinataires ", ". Un acte réglementaire désigne ses destinataires ", " ou ne les désigne pas explicitement."],
                                 answers: ["nommément ou nominativement", "abstraitement"],
                                 bank: ["nommément ou nominativement", "abstraitement", "collectivement", "par décret"]
+                            },
+                            {
+                                type: "qcm",
+                                prompt: "Une décision administrative a été signée le 2 septembre 2025. Jusqu'à quand le délai de recours va-t-il courir ?",
+                                options: [
+                                    "On ne peut pas répondre sans connaître la date de sa publicité régulière (publication ou notification), seule à déclencher le délai à J+1.",
+                                    "Jusqu'au 2 novembre 2025 dans tous les cas.",
+                                    "Jusqu'au 3 novembre 2025 dans tous les cas.",
+                                    "Indéfiniment."
+                                ],
+                                correct: 0,
+                                explain: "Question plausible n°9 (p. 46) : il manque la date de publicité régulière !"
+                            },
+                            {
+                                type: "qcm",
+                                prompt: "Dans l'exception d'illégalité contre un acte réglementaire (CE, Ass., 2018, CFDT), quels moyens ne peuvent plus être invoqués ?",
+                                options: [
+                                    "Le vice de forme et le vice de procédure.",
+                                    "L'incompétence et la violation de la loi.",
+                                    "Le détournement de pouvoir.",
+                                    "Aucun moyen n'est exclu."
+                                ],
+                                correct: 0,
+                                explain: "Cours p. 23 : CFDT (2018) exclut les vices de forme et de procédure de l'exception d'illégalité perpétuelle."
+                            }
+                        ]
+                    },
+                    {
+                        id: "aau_4",
+                        icon: "🤫",
+                        title: "3.4 Décisions Explicites & Implicites",
+                        exercises: [
+                            {
+                                type: "teach",
+                                title: "Décisions Administratives, Explicites & Implicites (CRPA)",
+                                html: `
+                                    <div class="teach-def"><strong>Décision administrative :</strong> AAU qui affecte l’ordonnancement juridique (ensemble des règles de droit qui régissent un milieu social et des situations juridiques dont sont titulaires les personnes).</div>
+                                    <div class="teach-def"><strong>Décision explicite :</strong> décision prise expressément (en s'exprimant) par l'administration.</div>
+                                    <div class="teach-def"><strong>Décision implicite :</strong> décision qu’un texte normatif déduit du silence gardé, pendant un certain temps, par l’autorité administrative saisie d’une demande (jamais spontanée, n'existe pas matériellement donc ne se publie pas directement).</div>
+                                    <ul>
+                                        <li><strong>Principe (art. L.231-1 CRPA) :</strong> le silence gardé pendant <strong>2 mois</strong> sur une demande vaut <strong>décision d'acceptation (SVA)</strong>.</li>
+                                        <li><strong>Exceptions (silence vaut rejet) :</strong> demande non individuelle, demande à caractère financier (hors sécurité sociale), ou durée variable selon les domaines.</li>
+                                    </ul>
+                                `
                             },
                             {
                                 type: "cloze",
@@ -1920,124 +2264,81 @@
                                 bank: ["l’ordonnancement juridique", "situations juridiques", "finances publiques", "contrats privés"]
                             },
                             {
-                                type: "match",
-                                prompt: "AAU édictés par une personne privée :",
-                                pairs: [
-                                    { left: "CE, 13 janv. 1961, Magnier", right: "Personne privée gérant un SPA : actes individuels ou réglementaires" },
-                                    { left: "TC, 15 janv. 1968, Époux Barbier", right: "Personne privée gérant un SPIC : actes réglementaires uniquement (organisation du SP)" }
-                                ]
-                            },
-                            {
-                                type: "qcm",
-                                prompt: "Dans quels cas une personne publique peut-elle prendre des actes unilatéraux de droit privé ?",
-                                options: [
-                                    "Pour les actes non réglementaires pris pour la gestion du domaine privé ou la gestion d'un SPIC.",
-                                    "Jamais, tous les actes d'une personne publique sont des AAU.",
-                                    "Uniquement pour les décrets du Premier ministre.",
-                                    "Pour tous les actes réglementaires relatifs aux SPIC."
-                                ],
-                                correct: 0,
-                                explain: "Cours pp. 12-13 : Les actes non réglementaires de gestion du domaine privé (Dame Grand d'Esnon, 1931) ou d'un SPIC (Commune de Golbey, 1957) sont des actes de droit privé."
-                            }
-                        ]
-                    },
-                    {
-                        id: "aau_2",
-                        icon: "📢",
-                        title: "Décisions & Circulaires",
-                        exercises: [
-                            {
                                 type: "cloze",
-                                prompt: "Distinguez Décision Explicite et Décision Implicite :",
-                                parts: ["Décision explicite : prise ", " par l'administration. Décision implicite : déduite par un texte normatif du ", " gardé pendant un certain temps par l'autorité saisie d'une demande."],
-                                answers: ["expressément", "silence"],
-                                bank: ["expressément", "silence", "tacitement", "refus écrit"]
-                            },
-                            {
-                                type: "cloze",
-                                prompt: "Complétez la définition de la Circulaire :",
-                                parts: ["Une circulaire est un acte de portée générale adressé par un chef de service ", " placés sous son autorité. Elle est impérative lorsque ses destinataires sont ", " d’appliquer ses dispositions."],
-                                answers: ["aux agents", "tenus"],
-                                bank: ["aux agents", "tenus", "aux usagers", "libres"]
-                            },
-                            {
-                                type: "match",
-                                prompt: "Recevabilité du REP contre les circulaires et actes de droit souple :",
-                                pairs: [
-                                    { left: "CE, 18 déc. 2002, Mme Duvignères", right: "REP recevable contre une circulaire impérative" },
-                                    { left: "CE, 12 juin 2020, GISTI", right: "REP recevable contre tout document de portée générale susceptible d'effets notables" }
-                                ]
-                            },
-                            {
-                                type: "qcm",
-                                prompt: "En principe (art. L. 231-1 CRPA), que vaut le silence gardé par l'administration pendant 2 mois sur une demande individuelle ?",
-                                options: [
-                                    "Une décision implicite d'acceptation (sauf exceptions, notamment caractère financier ou demande non individuelle).",
-                                    "Une décision implicite de rejet dans tous les cas.",
-                                    "Une mesure d'ordre intérieur.",
-                                    "Un contrat tacite."
-                                ],
-                                correct: 0,
-                                explain: "Depuis la loi du 12 nov. 2013 (art. L. 231-1 CRPA), le silence gardé 2 mois vaut acceptation en principe (hors exceptions)."
-                            },
-                            {
-                                type: "qcm",
-                                prompt: "Une décision administrative a été signée le 2 septembre 2025. Quand le délai de recours de 2 mois commence-t-il à courir ?",
-                                options: [
-                                    "On ne peut pas répondre sans connaître la date de sa publicité régulière (publication ou notification), le délai courant à J+1 (délai franc, arrêt Vaissière).",
-                                    "Le jour même de la signature (2 septembre).",
-                                    "Exactement 15 jours après la signature.",
-                                    "Le 1er janvier suivant."
-                                ],
-                                correct: 0,
-                                explain: "Question plausible d'examen (p. 46) : c'est la publicité régulière (publication pour un acte réglementaire, notification avec voies et délais de recours pour un acte individuel) qui déclenche le délai franc à J+1."
-                            }
-                        ]
-                    },
-                    {
-                        id: "aau_3",
-                        icon: "🧭",
-                        title: "Lignes Directrices & Régime",
-                        exercises: [
-                            {
-                                type: "cloze",
-                                prompt: "Complétez la définition officielle de la Ligne Directrice :",
-                                parts: ["Une ligne directrice (ou directive) est un acte de portée générale par lequel une autorité disposant d’un ", " se fixe à elle-même ou indique à ses subordonnés une ", " dans l’exercice de ce pouvoir."],
-                                answers: ["pouvoir d’appréciation", "ligne de conduite"],
-                                bank: ["pouvoir d’appréciation", "ligne de conduite", "pouvoir législatif", "sanction pénale"]
-                            },
-                            {
-                                type: "match",
-                                prompt: "Arrêts sur les Lignes Directrices :",
-                                pairs: [
-                                    { left: "CE, 11 déc. 1970, Crédit foncier de France", right: "Régime juridique des lignes directrices (ex-directives)" },
-                                    { left: "CE, 4 fév. 2015, Cortes Ortiz", right: "Synthèse de la jurisprudence sur les lignes directrices (dérogation possible pour motif d'IG ou situation particulière)" }
-                                ]
+                                prompt: "Complétez Décision Explicite & Décision Implicite :",
+                                parts: ["Décision explicite : prise ", " par l'administration. Décision implicite : déduite par un texte normatif du ", " gardé, pendant un certain temps, par l'autorité saisie d'une ", "."],
+                                answers: ["expressément", "silence", "demande"],
+                                bank: ["expressément", "silence", "demande", "refus écrit", "recours"]
                             },
                             {
                                 type: "tf",
-                                prompt: "Affirmation : Une ligne directrice prive l'administration de son obligation d'examiner chaque demande individuelle au cas par cas.",
+                                prompt: "Affirmation : Tous les actes administratifs unilatéraux sont des décisions administratives.",
                                 correct: false,
-                                explain: "Inexact ! D'après les arrêts Crédit foncier de France (1970) et Cortes Ortiz (2015), l'administration doit toujours procéder à un examen particulier et peut déroger à sa ligne directrice."
+                                explain: "Questions plausibles n°6-7 : FAUX ! Toute décision administrative est un AAU, mais il existe des AAU non décisoires (circulaires non impératives, lignes directrices)."
                             },
                             {
-                                type: "qcm",
-                                prompt: "Dans l'exception d'illégalité contre un acte réglementaire (CE, Ass., 18 mai 2018, CFDT), quels moyens sont désormais irrecevables ?",
-                                options: [
-                                    "Les vices de forme et les vices de procédure.",
-                                    "L'incompétence et la violation de la loi.",
-                                    "Tous les moyens sans exception.",
-                                    "Le détournement de pouvoir."
-                                ],
-                                correct: 0,
-                                explain: "Cours p. 23 (CE, Ass., 18 mai 2018, CFDT) : l'exception d'illégalité est perpétuelle contre un acte réglementaire, mais on ne peut plus y invoquer le vice de forme ou le vice de procédure."
+                                type: "tf",
+                                prompt: "Affirmation : L'administration peut prendre spontanément une décision implicite et la notifier directement.",
+                                correct: false,
+                                explain: "Questions plausibles n°11-12 : FAUX ! Une décision implicite suppose toujours une demande préalable et n'existe que par fiction juridique."
                             }
                         ]
                     },
                     {
-                        id: "aau_4",
+                        id: "aau_5",
+                        icon: "🧭",
+                        title: "3.5 Circulaires, Lignes Directrices & REP",
+                        exercises: [
+                            {
+                                type: "teach",
+                                title: "Actes Non Décisoires : Circulaires & Lignes Directrices",
+                                html: `
+                                    <div class="teach-def"><strong>Circulaire :</strong> acte de portée générale adressé par un chef de service aux agents placés sous son autorité pour indiquer comment interpréter/appliquer les lois et règlements ou organiser le service. Elle est <strong>impérative</strong> lorsque ses destinataires sont tenus d'appliquer ses dispositions.</div>
+                                    <ul>
+                                        <li><strong>Publication (art. L.312-2 CRPA) :</strong> obligatoire si elle interprète le droit positif ou décrit des procédures ; sinon inopposable et <strong>réputée abrogée dans un délai de 4 mois</strong>.</li>
+                                    </ul>
+                                    <div class="teach-def"><strong>Ligne directrice (ex-directive) :</strong> acte de portée générale par lequel une autorité disposant d’un pouvoir d’appréciation se fixe à elle-même ou indique à ses subordonnés une ligne de conduite dans l’exercice de ce pouvoir (<em>Crédit foncier de France</em> 1970 ; <em>Cortes Ortiz</em> 2015).</div>
+                                    <ul>
+                                        <li><strong>3 cas de dérogation obligatoire :</strong> situation particulière du demandeur, obstacle tiré d'un texte/principe, ou motif d'intérêt général.</li>
+                                        <li><strong>Recevabilité du REP :</strong> contre les circulaires impératives (<em>Duvignères</em> 2002) et désormais contre tout acte de référence interne (circulaire impérative ou <strong>toute ligne directrice</strong>) susceptible d'avoir des <strong>effets notables</strong> (<em>CE, Sect., 12 juin 2020, GISTI</em>).</li>
+                                    </ul>
+                                `
+                            },
+                            {
+                                type: "cloze",
+                                prompt: "Complétez Circulaire, Circulaire Impérative & Ligne Directrice :",
+                                parts: ["La circulaire s'adresse ", " ; elle est impérative lorsqu'ils sont ", " d'appliquer ses dispositions. La ligne directrice fixe à une autorité disposant d'un ", " une ", " dans l'exercice de ce pouvoir."],
+                                answers: ["aux agents", "tenus", "pouvoir d’appréciation", "ligne de conduite"],
+                                bank: ["aux agents", "tenus", "pouvoir d’appréciation", "ligne de conduite", "aux usagers", "pouvoir législatif"]
+                            },
+                            {
+                                type: "match",
+                                prompt: "Reliez les 4 grands arrêts sur les circulaires et lignes directrices :",
+                                pairs: [
+                                    { left: "CE, 18 déc. 2002, Mme Duvignères", right: "REP recevable contre une circulaire impérative" },
+                                    { left: "CE, 12 juin 2020, GISTI", right: "REP recevable contre tout acte de référence interne à effets notables" },
+                                    { left: "CE, 11 déc. 1970, Crédit foncier de France", right: "Régime juridique des lignes directrices (ex-directives)" },
+                                    { left: "CE, 4 févr. 2015, Cortes Ortiz", right: "Synthèse jurisprudentielle sur les lignes directrices" }
+                                ]
+                            },
+                            {
+                                type: "qcm",
+                                prompt: "D'après l'article L. 312-2 du CRPA, quelle est la sanction d'une circulaire non publiée de manière adéquate (lorsqu'elle interprète le droit positif) ?",
+                                options: [
+                                    "Elle est inapplicable/inopposable aux administrés et réputée abrogée dans un délai de 4 mois à compter de sa signature.",
+                                    "Elle reste applicable pendant 10 ans.",
+                                    "Elle devient automatiquement un décret.",
+                                    "Elle est transmise au juge pénal."
+                                ],
+                                correct: 0,
+                                explain: "Cours p. 34 : Inapplicable/inopposable + réputée abrogée à 4 mois."
+                            }
+                        ]
+                    },
+                    {
+                        id: "aau_6",
                         icon: "✍️",
-                        title: "Rédaction : AAU",
+                        title: "3.6 Rédaction & Oral : AAU",
                         exercises: [
                             {
                                 type: "write",
@@ -2049,168 +2350,188 @@
                     }
                 ]
             },
+
+            // ========================================================================
+            // UNITÉ 4 : LES CONTRATS ADMINISTRATIFS — I. IDENTIFICATION (5 ÉTAPES)
+            // ========================================================================
             {
                 id: "unit_contrat",
                 themeClass: "theme-contrat",
                 tag: "Unité 4 • I - Identification uniquement",
                 title: "Les Contrats Administratifs",
-                subtitle: "Critères légaux, critère organique et critères matériels alternatifs",
+                subtitle: "Loi, contrats toujours privés, critère organique et critères matériels",
                 nodes: [
                     {
                         id: "con_1",
-                        icon: "🤝",
-                        title: "Critère Organique & Présomptions",
+                        icon: "📜",
+                        title: "4.1 Contrats Légaux & Contrats Privés",
                         exercises: [
                             {
+                                type: "teach",
+                                title: "Contrats par Détermination de la Loi & Contrats Toujours de Droit Privé",
+                                html: `
+                                    <ul>
+                                        <li><strong>Contrats administratifs par détermination de la loi (4 exemples du cours) :</strong>
+                                            <br>1. <strong>Marchés du Code de la commande publique</strong> (y compris travaux publics) — qualification directe par la <strong>loi MURCEF</strong> (11 déc. 2001).
+                                            <br>2. <strong>Contrats d'achat d'électricité par EDF</strong> (loi 12 juill. 2010).
+                                            <br>3. <strong>Vente d'immeuble du domaine privé de l'État</strong> (art. L.3331-1 CG3P — interprétation stricte : vise uniquement la <em>vente</em>, pas l'achat ni l'échange).
+                                            <br>4. <strong>Contrats comportant occupation du domaine public</strong> (art. L.2331-1 CG3P).</li>
+                                        <li><strong>Contrats toujours de droit privé (prédétermination jurisprudentielle) :</strong> les contrats conclus entre les <strong>SPIC et leurs usagers</strong> sont <strong>TOUJOURS</strong> de droit privé, même s'ils comportent des clauses exorbitantes (<em>CE, 1961, Établissements Campanon-Rey</em> ; <em>TC, 1962, Dame Bertrand</em>).</li>
+                                    </ul>
+                                `
+                            },
+                            {
                                 type: "qcm",
-                                prompt: "En l'absence de qualification législative, quelle est la condition organique de principe pour qu'un contrat soit administratif ?",
+                                prompt: "Parmi ces contrats, lesquels sont administratifs par détermination de la loi ?",
                                 options: [
-                                    "Au moins une des parties au contrat doit être une personne publique.",
-                                    "Les deux parties doivent obligatoirement être des sociétés privées.",
-                                    "Le contrat doit dépasser 100 000 euros.",
-                                    "Le contrat doit être signé devant notaire."
+                                    "Les marchés du CCP (loi MURCEF), l'occupation du domaine public (L.2331-1 CG3P), et la vente d'immeuble du domaine privé de l'État (L.3331-1 CG3P).",
+                                    "L'achat d'un immeuble par l'État pour son domaine privé.",
+                                    "Les contrats entre un SPIC et ses usagers.",
+                                    "Les baux d'habitation entre particuliers."
                                 ],
                                 correct: 0,
-                                explain: "Critère organique : il faut en principe la présence d'au moins une personne publique (sauf exceptions : mandat ou personne privée transparente)."
+                                explain: "Cours pp. 11-12 : attention à l'interprétation stricte de L.3331-1 CG3P (vente uniquement, pas l'achat)."
+                            },
+                            {
+                                type: "tf",
+                                prompt: "Affirmation : Un contrat conclu entre un SPIC et son usager devient administratif s'il contient une clause exorbitante du droit commun.",
+                                correct: false,
+                                explain: "Inexact ! D'après Campanon-Rey (1961) et Dame Bertrand (1962), les contrats SPIC/usagers sont TOUJOURS de droit privé, même en présence de clauses exorbitantes."
+                            }
+                        ]
+                    },
+                    {
+                        id: "con_2",
+                        icon: "🤝",
+                        title: "4.2 Le Critère Organique",
+                        exercises: [
+                            {
+                                type: "teach",
+                                title: "Le Critère Organique (Au moins une Personne Publique)",
+                                html: `
+                                    <p>En l'absence de loi, un contrat est administratif s'il remplit le <strong>critère organique</strong> + <strong>au moins un des trois critères matériels</strong>.</p>
+                                    <ul>
+                                        <li><strong>Présence directe :</strong> au moins une partie est une personne publique. Si <strong>deux personnes publiques</strong> contractent, le contrat est <strong>présumé administratif</strong> (<em>TC, 21 mars 1983, UAP</em> — présomption simple tombant s'il ne fait naître que des rapports de droit privé).</li>
+                                        <li><strong>Exceptions (2 personnes privées) :</strong>
+                                            <br>1. <strong>Mandat :</strong> une personne privée agit au nom et pour le compte d'une personne publique.
+                                            <br>2. <strong>Personne privée transparente (<em>CE, 21 mars 2007, Commune de Boulogne-Billancourt</em>) :</strong> personne privée (1) créée par une personne publique, (2) contrôlée dans son organisation/fonctionnement par elle, et (3) recevant d'elle l'essentiel de ses ressources. Ses contrats sont réputés passés par la personne publique.</li>
+                                    </ul>
+                                `
                             },
                             {
                                 type: "match",
                                 prompt: "Reliez les arrêts du critère organique :",
                                 pairs: [
                                     { left: "TC, 21 mars 1983, UAP", right: "Contrat entre 2 personnes publiques présumé administratif" },
-                                    { left: "CE, 21 mars 2007, Commune de Boulogne-Billancourt", right: "Personne privée transparente : ses contrats sont administratifs" }
+                                    { left: "CE, 21 mars 2007, Commune de Boulogne-Billancourt", right: "Personne privée transparente (créée, contrôlée, financée)" }
                                 ]
                             },
                             {
                                 type: "tf",
-                                prompt: "Affirmation : Un contrat conclu entre deux personnes publiques est irréfragablement (toujours) un contrat administratif.",
+                                prompt: "Affirmation : Un contrat conclu entre deux personnes publiques est toujours et irréfragablement un contrat administratif.",
                                 correct: false,
-                                explain: "Inexact ! Selon l'arrêt UAP (1983), il est seulement PRÉSUMÉ administratif : cette présomption tombe s'il ne fait naître entre les parties que des rapports de droit privé."
-                            },
-                            {
-                                type: "qcm",
-                                prompt: "Les contrats conclus entre un SPIC et ses usagers (pour la fourniture de prestations du service) sont-ils parfois administratifs s'ils contiennent une clause exorbitante ?",
-                                options: [
-                                    "Non, jamais : ils sont toujours des contrats de droit privé par prédétermination jurisprudentielle (Campanon-Rey, 1961 ; Dame Bertrand, 1962).",
-                                    "Oui, dès qu'il y a une clause exorbitante.",
-                                    "Oui, si le montant dépasse 10 000 €.",
-                                    "Cela dépend de la décision du maire."
-                                ],
-                                correct: 0,
-                                explain: "Cours p. 12 & 17 : Les contrats conclus entre les SPIC et leurs usagers sont TOUJOURS de droit privé, même s'ils comportent des clauses exorbitantes."
-                            },
-                            {
-                                type: "qcm",
-                                prompt: "Parmi les contrats suivants, lesquels sont administratifs par détermination de la loi ?",
-                                options: [
-                                    "Les marchés du Code de la commande publique (loi MURCEF), les contrats d'occupation du domaine public (art. L. 2331-1 CG3P) et la vente d'immeuble du domaine privé de l'État (art. L. 3331-1 CG3P).",
-                                    "Les contrats entre un SPIC et ses usagers.",
-                                    "Les contrats de travail de droit privé dans les associations.",
-                                    "L'achat d'un immeuble par l'État."
-                                ],
-                                correct: 0,
-                                explain: "Cours pp. 11-12 : Loi MURCEF (2001), L. 2331-1 CG3P (occupation domaine public), L. 3331-1 CG3P (vente — et non achat — d'immeuble du domaine privé de l'État), achat d'électricité par EDF (loi 2010)."
+                                explain: "Inexact ! L'arrêt UAP (1983) ne pose qu'une présomption simple."
                             }
                         ]
                     },
                     {
-                        id: "con_2",
+                        id: "con_3",
                         icon: "⚡",
-                        title: "Clause & Régime Exorbitants",
+                        title: "4.3 Clause & Régime Exorbitants",
                         exercises: [
                             {
+                                type: "teach",
+                                title: "Critères Matériels 1 & 2 : Clause et Régime Exorbitants",
+                                html: `
+                                    <div class="teach-def"><strong>Clause exorbitante (<em>TC, 13 oct. 2014, SA Axa France IARD c/ MAIF</em>) :</strong> C’est une clause qui, notamment par les prérogatives qu’elle reconnaît à la personne publique contractante dans l’exécution du contrat, implique, dans l’intérêt général, que le contrat relève du régime exorbitant des contrats administratifs.</div>
+                                    <ul>
+                                        <li><strong>Origine :</strong> <em>CE, 31 juill. 1912, Société des granits porphyroïdes des Vosges</em>.</li>
+                                        <li><strong>Bénéficiaire (<em>TC, 2 nov. 2020, Société Eveha</em>) :</strong> la clause ne rend le contrat administratif que si elle est stipulée <strong>au profit de la personne publique</strong>, et non au profit de la personne privée.</li>
+                                        <li><strong>Régime exorbitant (<em>CE, Sect., 19 janv. 1973, Rivière du Sant</em>) :</strong> éléments <strong>extérieurs au contrat</strong> (« ambiance juridique » légale/réglementaire tranchant sur le droit privé, appliqué aux contrats d'achat d'électricité par EDF).</li>
+                                    </ul>
+                                `
+                            },
+                            {
                                 type: "cloze",
-                                prompt: "Complétez la définition officielle de la Clause Exorbitante (TC 2014, SA Axa France) :",
+                                prompt: "Complétez la définition officielle de la Clause Exorbitante :",
                                 parts: ["C’est une clause qui, notamment par les ", " qu’elle reconnaît à la personne publique contractante dans l’exécution du contrat, implique, dans ", ", que le contrat relève du ", " des contrats administratifs."],
                                 answers: ["prérogatives", "l’intérêt général", "régime exorbitant"],
                                 bank: ["prérogatives", "l’intérêt général", "régime exorbitant", "sanctions pénales", "bénéfice privé"]
                             },
                             {
                                 type: "match",
-                                prompt: "Critère matériel de l'exorbitance :",
+                                prompt: "Reliez chaque arrêt de l'exorbitance à son apport :",
                                 pairs: [
                                     { left: "CE, 31 juill. 1912, Sociétés des granits", right: "Consécration du critère de la clause exorbitante" },
                                     { left: "TC, 13 oct. 2014, SA Axa France", right: "Définition moderne de la clause exorbitante" },
-                                    { left: "CE, 19 janv. 1973, Rivière du Sant", right: "Critère du régime exorbitant d'ensemble" }
+                                    { left: "TC, 2 nov. 2020, Société Eveha", right: "Clause exorbitante uniquement au profit de la personne publique" },
+                                    { left: "CE, 19 janv. 1973, Rivière du Sant", right: "Critère du régime exorbitant (éléments extérieurs au contrat)" }
                                 ]
-                            },
-                            {
-                                type: "tf",
-                                prompt: "Affirmation : Une clause exorbitante stipulée uniquement au profit de la personne privée cocontractante suffit à rendre le contrat administratif.",
-                                correct: false,
-                                explain: "Inexact ! D'après l'arrêt TC, 2 novembre 2020, Société Eveha, la clause exorbitante ne rend le contrat administratif que si elle est stipulée au profit de la personne publique."
-                            }
-                        ]
-                    },
-                    {
-                        id: "con_3",
-                        icon: "⚙️",
-                        title: "Service Public & Exclusions",
-                        exercises: [
-                            {
-                                type: "qcm",
-                                prompt: "Dans l'arrêt Époux Bertin (CE, Sect., 20 avril 1956), pourquoi le contrat est-il qualifié d'administratif ?",
-                                options: [
-                                    "Parce qu'il a pour objet de confier au cocontractant l'exécution même du service public.",
-                                    "Parce qu'il contient une clause pénale exorbitante.",
-                                    "Parce qu'il a été passé entre deux personnes publiques.",
-                                    "Parce qu'il porte sur des travaux publics."
-                                ],
-                                correct: 0,
-                                explain: "Arrêt Époux Bertin (1956) : le critère matériel alternatif est rempli lorsque le contrat confie au cocontractant l'exécution même du service public."
-                            },
-                            {
-                                type: "qcm",
-                                prompt: "Quelles parties du cours sur les Contrats Administratifs sont EXCLUES des révisions par le Pr. Coulibaly ?",
-                                options: [
-                                    "II (La conclusion des contrats) et III (L'exécution des contrats).",
-                                    "I (L'identification des contrats administratifs).",
-                                    "La définition de la clause exorbitante.",
-                                    "L'arrêt Époux Bertin."
-                                ],
-                                correct: 0,
-                                explain: "Page 3 du document officiel : Seul le I (Identification des contrats administratifs) est au programme. Les parties II et III sont exclues !"
-                            },
-                            {
-                                type: "qcm",
-                                prompt: "Selon l'arrêt Berkani (TC, 25 mars 1996), quelle est la nature du contrat de recrutement d'un agent travaillant pour le compte d'un SPA géré par une personne publique ?",
-                                options: [
-                                    "C'est un contrat administratif (l'agent est un agent public, quel que soit son emploi).",
-                                    "C'est un contrat de droit privé s'il s'agit d'un agent d'entretien ou de cantine.",
-                                    "C'est un contrat commercial.",
-                                    "Cela dépend du salaire."
-                                ],
-                                correct: 0,
-                                explain: "Arrêt Berkani (1996) : tous les agents contractuels travaillant pour le compte d'un SPA géré par une personne publique sont des agents publics liés par un contrat administratif."
                             }
                         ]
                     },
                     {
                         id: "con_4",
+                        icon: "⚙️",
+                        title: "4.4 Exécution du SP & Exclusions",
+                        exercises: [
+                            {
+                                type: "teach",
+                                title: "Critère Matériel 3 : Relation avec l'Exécution du Service Public",
+                                html: `
+                                    <ul>
+                                        <li><strong>3 hypothèses de relation avec l'exécution d'un SP :</strong>
+                                            <br>1. <strong>Confier l'exécution même d'un SP</strong> (SPA ou SPIC) : <em>CE, Sect., 20 avr. 1956, Époux Bertin</em>.
+                                            <br>2. <strong>Recrutement d'un agent dans un SPA géré par une personne publique :</strong> tout contrat de travail pour le compte d'un SPA est administratif ; l'agent est agent public (<em>TC, 25 mars 1996, Berkani</em>). Principe inverse pour un SPIC.
+                                            <br>3. <strong>Contrat avec l'usager d'un SPA :</strong> administratif (<em>CE, 1985, Ricard</em>), mais en principe l'usager d'un SPA est dans une situation <strong>unilatérale et réglementaire</strong> (<em>TC, 2006, EGTL c/ Escota</em>).</li>
+                                    </ul>
+                                    <p style="color:var(--duo-red); font-weight:800; margin-top:8px;">⚠️ Rappel : Seul le I (Identification) est au programme. Les parties II (Conclusion) et III (Exécution) sont EXCLUES.</p>
+                                `
+                            },
+                            {
+                                type: "qcm",
+                                prompt: "Selon l'arrêt Berkani (TC, 1996), quelle est la nature du contrat de recrutement d'un agent travaillant pour le compte d'un SPA géré par une personne publique ?",
+                                options: [
+                                    "Un contrat administratif : l'agent est nécessairement un agent public.",
+                                    "Un contrat de droit privé s'il n'exerce pas de fonction d'encadrement.",
+                                    "Un contrat commercial.",
+                                    "Un acte administratif unilatéral."
+                                ],
+                                correct: 0,
+                                explain: "Arrêt Berkani (1996) : quel que soit son emploi, l'agent contractuel d'un SPA géré par une personne publique est agent public."
+                            }
+                        ]
+                    },
+                    {
+                        id: "con_5",
                         icon: "✍️",
-                        title: "Rédaction : Contrats",
+                        title: "4.5 Rédaction & Oral : Contrats",
                         exercises: [
                             {
                                 type: "write",
-                                prompt: "Question type examen : « Comment identifie-t-on un contrat administratif en l'absence de qualification législative ? » (Expliquez les critères organique et matériels alternatifs, avec la définition de la clause exorbitante et les arrêts clés).",
+                                prompt: "Question type examen : « Comment identifie-t-on un contrat administratif en l'absence de qualification législative ? » (Critère organique, critères matériels alternatifs, définition de la clause exorbitante et arrêts).",
                                 keywords: ["organique", "matériel", "clause exorbitante", "service public", "bertin", "axa", "uap"],
-                                modelAnswer: "En l'absence de qualification par la loi, un contrat est administratif s'il remplit un critère organique et un critère matériel alternatif.\n\n1. Critère organique : Au moins une partie doit être une personne publique (présomption si 2 personnes publiques : Arrêt UAP, 1983), sauf mandat ou personne privée transparente (Arrêt Commune de Boulogne-Billancourt, 2007).\n\n2. Critères matériels (alternatifs) : Soit le contrat confie l'exécution même du service public (Arrêt Époux Bertin, 1956), soit il relève d'un régime exorbitant (Arrêt Rivière du Sant, 1973), soit il contient une clause exorbitante (Arrêt Sociétés des granits, 1912).\n\nDéfinition : La clause exorbitante est une clause qui, notamment par les prérogatives qu’elle reconnaît à la personne publique contractante dans l’exécution du contrat, implique, dans l’intérêt général, que le contrat relève du régime exorbitant des contrats administratifs (Arrêt SA Axa France, 2014)."
+                                modelAnswer: "En l'absence de qualification par la loi, un contrat est administratif s'il remplit un critère organique et au moins un critère matériel.\n\n1. Critère organique : Au moins une partie doit être une personne publique (présomption si 2 personnes publiques : Arrêt UAP, 1983), sauf mandat ou personne privée transparente (Arrêt Commune de Boulogne-Billancourt, 2007).\n\n2. Critères matériels (alternatifs) : Soit le contrat confie l'exécution même du service public (Arrêt Époux Bertin, 1956), soit il relève d'un régime exorbitant (Arrêt Rivière du Sant, 1973), soit il contient une clause exorbitante (Arrêt Sociétés des granits, 1912).\n\nDéfinition : La clause exorbitante est une clause qui, notamment par les prérogatives qu’elle reconnaît à la personne publique contractante dans l’exécution du contrat, implique, dans l’intérêt général, que le contrat relève du régime exorbitant des contrats administratifs (Arrêt SA Axa France, 2014)."
                             }
                         ]
                     }
                 ]
             },
+
+            // ========================================================================
+            // UNITÉ 5 : ÉPREUVE FINALE (1 ÉTAPE BOSS)
+            // ========================================================================
             {
                 id: "unit_boss",
                 themeClass: "theme-boss",
                 tag: "Épreuve Finale • Synthèse Transversale",
                 title: "Le Grand Partiel Blanc",
-                subtitle: "Vérification finale de l'ensemble du programme avant l'examen",
+                subtitle: "Validation finale des 4 chapitres, des 24 définitions et des 25 arrêts",
                 nodes: [
                     {
                         id: "boss_1",
                         icon: "🏆",
-                        title: "Défi Final du Programme",
+                        title: "5.1 Défi Final du Programme",
                         exercises: [
                             {
                                 type: "match",
@@ -2223,23 +2544,16 @@
                                 ]
                             },
                             {
-                                type: "cloze",
-                                prompt: "Définition incontournable : La Décision Administrative",
-                                parts: ["Une décision administrative est un ", " qui affecte ", "."],
-                                answers: ["acte administratif unilatéral", "l’ordonnancement juridique"],
-                                bank: ["acte administratif unilatéral", "l’ordonnancement juridique", "contrat public", "le budget communal"]
-                            },
-                            {
                                 type: "qcm",
-                                prompt: "Un contrat passé entre deux personnes privées dont l'une est transparente (Commune de Boulogne-Billancourt, 2007) est :",
+                                prompt: "Quelles conséquences juridiques sont communes à la distinction PA/PJ et à la distinction SPA/SPIC ?",
                                 options: [
-                                    "Un contrat susceptible d'être administratif s'il remplit un critère matériel.",
-                                    "Toujours un contrat de droit privé devant le juge judiciaire.",
-                                    "Un acte administratif unilatéral.",
-                                    "Une mesure d'ordre intérieur."
+                                    "Le droit applicable en cas de litige et le juge compétent.",
+                                    "L'imputation à la région et la durée du mandat.",
+                                    "La règle du trentième indivisible.",
+                                    "L'obligation de publication au Journal officiel."
                                 ],
                                 correct: 0,
-                                explain: "La personne privée transparente est assimilée à la personne publique qui l'a créée, la dirige et la finance : le critère organique est donc satisfait."
+                                explain: "Question plausible Police n°5 : Droit applicable et juge compétent (PA/SPA = DA/JA ; PJ/SPIC = droit privé/JJ)."
                             },
                             {
                                 type: "write",
@@ -2488,15 +2802,29 @@
             const ex = lessonQueue[currentExIndex];
             const body = document.getElementById("lessonBody");
 
-            if (ex.type === "qcm") {
+            if (ex.type === "teach") {
+                actBtn.textContent = "J'ai compris • Continuer";
+                actBtn.className = "btn-duo btn-duo-blue";
+                body.innerHTML = `
+                    <span class="exercise-type-badge">📖 Cours Progressif • À maîtriser</span>
+                    <div class="exercise-prompt">${ex.title}</div>
+                    <div class="teach-card">${ex.html}</div>
+                `;
+            } else if (ex.type === "qcm") {
+                const indexedOpts = ex.options.map((text, idx) => ({ text, isCorrect: idx === ex.correct }));
+                for (let i = indexedOpts.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [indexedOpts[i], indexedOpts[j]] = [indexedOpts[j], indexedOpts[i]];
+                }
+                ex._shuffledCorrect = indexedOpts.findIndex(o => o.isCorrect);
                 body.innerHTML = `
                     <span class="exercise-type-badge">QCM • Choix Multiple</span>
                     <div class="exercise-prompt">${ex.prompt}</div>
                     <div class="options-grid">
-                        ${ex.options.map((opt, i) => `
+                        ${indexedOpts.map((opt, i) => `
                             <button class="option-card" id="opt_${i}" onclick="selectQcmOption(${i})">
                                 <span class="option-key">${i + 1}</span>
-                                <span>${opt}</span>
+                                <span>${opt.text}</span>
                             </button>
                         `).join("")}
                     </div>
@@ -2655,10 +2983,21 @@
             }
 
             const ex = lessonQueue[currentExIndex];
+            if (ex.type === "teach") {
+                lessonXP += 5;
+                currentExIndex++;
+                if (currentExIndex < lessonQueue.length) {
+                    renderCurrentExercise();
+                } else {
+                    finishLesson();
+                }
+                return;
+            }
             if (ex.type === "qcm") {
                 if (selectedOption === null) return;
-                const ok = selectedOption === ex.correct;
-                document.getElementById(`opt_${ex.correct}`).classList.add("correct");
+                const correctIdx = typeof ex._shuffledCorrect === "number" ? ex._shuffledCorrect : ex.correct;
+                const ok = selectedOption === correctIdx;
+                document.getElementById(`opt_${correctIdx}`).classList.add("correct");
                 if (!ok) {
                     document.getElementById(`opt_${selectedOption}`).classList.add("wrong");
                     lessonQueue.push(ex); // Retry at end
