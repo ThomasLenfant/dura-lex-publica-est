@@ -613,11 +613,11 @@
             max-width: 780px;
             width: 100%;
             margin: 0 auto;
-            padding: 20px 24px 32px;
+            padding: 28px 24px 40px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
         }
 
         .exercise-type-badge {
@@ -2801,6 +2801,7 @@
 
             const ex = lessonQueue[currentExIndex];
             const body = document.getElementById("lessonBody");
+            body.scrollTop = 0;
 
             if (ex.type === "teach") {
                 actBtn.textContent = "J'ai compris • Continuer";
